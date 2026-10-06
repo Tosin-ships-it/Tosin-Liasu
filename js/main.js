@@ -9,10 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   highlightActiveNav();
   initContactForms();
+  window.addEventListener('hashchange', highlightActiveNav);
 });
 
 /**
- * Mobile Navigation Menu Toggle Handler
+ * Mobile Navigation Menu & Section Link Handler
  */
 function initMobileNav() {
   const menuBtn = document.querySelector('.mobile-menu-btn');
@@ -32,23 +33,89 @@ function initMobileNav() {
       menuBtn.setAttribute('aria-expanded', 'false');
     }
   });
+
+  // Close mobile menu on item tap & smooth scroll if on homepage
+  const links = navLinks.querySelectorAll('.nav-link');
+  links.forEach(link => {
+    link.addEventListener('click', (event) => {
+      // Always close mobile navigation menu after tapping
+      navLinks.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+
+      const href = link.getAttribute('href');
+      if (href && href.includes('#')) {
+        const [page, hash] = href.split('#');
+        const isHomepage = (!page || page === 'index.html') &&
+          (window.location.pathname.endsWith('index.html') || 
+           window.location.pathname.endsWith('/') || 
+           window.location.pathname === '');
+
+        if (isHomepage && hash) {
+          const targetEl = document.getElementById(hash);
+          if (targetEl) {
+            event.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+            history.pushState(null, '', `#${hash}`);
+            highlightActiveNav();
+          }
+        }
+      }
+    });
+  });
 }
 
 /**
- * Highlights current page navigation link based on window location.
+ * Highlights active navigation link based on current page / section hash.
  */
 function highlightActiveNav() {
   const currentPath = window.location.pathname;
+  const currentHash = window.location.hash;
   const navLinks = document.querySelectorAll('.nav-link');
+
+  const isHomepage = currentPath.endsWith('index.html') || currentPath.endsWith('/') || currentPath === '';
 
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
-    if (href && (currentPath.endsWith(href) || (href === 'index.html' && currentPath === '/'))) {
+    if (!href) return;
+
+    if (isHomepage && currentHash) {
+      if (href.endsWith(currentHash)) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    } else if (!isHomepage && (href === currentPath || currentPath.endsWith(href))) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
     }
   });
+
+  // On homepage, observe sections to update active nav state while scrolling
+  if (isHomepage && 'IntersectionObserver' in window && !window._navObserverInitialized) {
+    window._navObserverInitialized = true;
+    const sectionIds = ['about', 'work', 'building', 'contact'];
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+    if (sections.length > 0) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+              const href = link.getAttribute('href');
+              if (href && href.endsWith(`#${id}`)) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+  }
 }
 
 /**
