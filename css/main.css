@@ -12,7 +12,9 @@
    1. CSS RESET & BASE STYLES
    =================================================================== */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -54,13 +56,20 @@ main {
 }
 
 /* Media Elements Defaults */
-img, picture, video, canvas, svg {
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font: inherit;
 }
 
@@ -68,7 +77,12 @@ input, button, textarea, select {
    2. TYPOGRAPHY
    =================================================================== */
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: var(--fw-semibold);
   line-height: var(--line-height-heading);
@@ -76,7 +90,8 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-h1, .display-title {
+h1,
+.display-title {
   font-size: var(--font-size-display);
   font-weight: var(--fw-bold);
   margin-bottom: var(--space-md);
@@ -89,13 +104,19 @@ h1, .display-title {
   letter-spacing: -0.025em;
 }
 
-h2, .section-title {
+h2,
+.section-title {
   font-size: var(--font-size-h2);
   margin-bottom: var(--space-md);
   letter-spacing: -0.02em;
 }
 
-h3, .card-title {
+.section-header .section-title {
+  margin-bottom: var(--space-2xs);
+}
+
+h3,
+.card-title {
   font-size: var(--font-size-h3);
   margin-bottom: var(--space-xs);
   letter-spacing: -0.015em;
@@ -246,11 +267,29 @@ section[id],
 }
 
 /* Dynamic Flex Helpers */
-.flex { display: flex; }
-.flex-between { display: flex; justify-content: space-between; align-items: center; }
-.flex-center { display: flex; justify-content: center; align-items: center; }
-.gap-sm { gap: var(--space-sm); }
-.gap-md { gap: var(--space-md); }
+.flex {
+  display: flex;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gap-sm {
+  gap: var(--space-sm);
+}
+
+.gap-md {
+  gap: var(--space-md);
+}
 
 /* --- Hero Layout & Portrait Framing --- */
 .hero-container {
@@ -303,7 +342,7 @@ section[id],
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 26%;
   display: block;
 }
 
@@ -326,7 +365,8 @@ section[id],
   border: 1px solid transparent;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
   text-decoration: none;
-  min-height: 44px; /* Accessible tap target */
+  min-height: 44px;
+  /* Accessible tap target */
 }
 
 .btn-primary {
@@ -630,22 +670,100 @@ section[id],
 }
 
 .about-lead {
-  font-size: var(--font-size-body);
-  font-weight: var(--fw-medium);
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.45vw, 1.3125rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.015em;
   color: var(--text-primary);
-  line-height: var(--line-height-body);
+  line-height: 1.45;
   margin-bottom: var(--space-md);
+}
+
+.about-scribble {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.14em;
+  color: var(--accent-primary);
+  z-index: 1;
+}
+
+.about-scribble svg {
+  position: absolute;
+  left: -10%;
+  top: -22%;
+  width: 120%;
+  height: 144%;
+  color: var(--accent-primary);
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.about-story-col:hover .about-scribble svg {
+  opacity: 1;
+  transform: rotate(-1.5deg) scale(1.03);
 }
 
 .about-text {
-  font-size: var(--font-size-body);
+  font-size: 0.96875rem;
   color: var(--text-secondary);
-  line-height: var(--line-height-body);
+  line-height: 1.68;
   margin-bottom: var(--space-md);
 }
 
-.about-text:last-child {
+.about-text:last-of-type {
   margin-bottom: 0;
+}
+
+.about-journey {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: var(--space-lg);
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 640px) {
+  .about-journey {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.about-journey-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .about-journey-step {
+    justify-content: center;
+  }
+}
+
+.about-journey-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  color: var(--accent-primary);
+  background-color: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  padding: 0.15rem 0.42rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.about-journey-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .about-thinking-col {
@@ -654,13 +772,41 @@ section[id],
 }
 
 .about-cards-list {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
   width: 100%;
 }
 
+/* Connected Step-Line Progression Rail */
+.about-cards-list::before,
+.about-cards-list::after {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem + 18px);
+  top: 2.25rem;
+  width: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-cards-list::before {
+  bottom: 2.25rem;
+  background-color: var(--border-light);
+}
+
+.about-cards-list::after {
+  height: var(--step-progress, 0%);
+  max-height: calc(100% - 4.5rem);
+  background-color: var(--accent-primary);
+  transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .about-card {
+  position: relative;
+  z-index: 1;
   padding: 1.125rem 1.25rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -671,17 +817,18 @@ section[id],
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.about-card:hover {
+.about-card:hover,
+.about-card.is-active {
   transform: translateY(-2px);
   border-color: var(--accent-border);
   box-shadow: var(--shadow-subtle);
 }
 
 .about-card-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent-subtle);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
   border: 1px solid var(--accent-border);
   color: var(--accent-primary);
   display: flex;
@@ -689,11 +836,66 @@ section[id],
   justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
-  transition: transform var(--transition-fast);
+  box-shadow:
+    0 4px 0 #C7D2FE,
+    0 8px 16px -4px rgba(79, 70, 229, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.about-card:hover .about-card-icon,
+.about-card.is-passed .about-card-icon,
+.about-card.is-active .about-card-icon {
+  background: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
+  border-color: #4338CA;
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 0 #3730A3,
+    0 10px 20px -4px rgba(79, 70, 229, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .about-card:hover .about-card-icon {
-  transform: scale(1.05);
+  transform: perspective(300px) rotateX(8deg) rotateY(-8deg) translateY(-2px) scale(1.06);
+}
+
+/* Micro-Motion Icon Nudges (#4) */
+.about-card-icon svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card 1: Understand First — Target rings pulse */
+.about-card:nth-child(1):hover .about-card-icon svg circle:nth-child(2) {
+  transform: scale(1.12);
+}
+
+.about-card:nth-child(1):hover .about-card-icon svg circle:nth-child(3) {
+  transform: scale(1.3);
+}
+
+/* Card 2: Keep It Clear — Layout lines nudge */
+.about-card:nth-child(2):hover .about-card-icon svg line:nth-of-type(1) {
+  transform: translateY(-1.5px);
+}
+
+.about-card:nth-child(2):hover .about-card-icon svg line:nth-of-type(2) {
+  transform: translateX(1.5px);
+}
+
+/* Card 3: Design to Build — Code brackets separate */
+.about-card:nth-child(3):hover .about-card-icon svg polyline:nth-child(1) {
+  transform: translateX(2px);
+}
+
+.about-card:nth-child(3):hover .about-card-icon svg polyline:nth-child(2) {
+  transform: translateX(-2px);
+}
+
+/* Card 4: Keep Exploring — Compass needle rotates */
+.about-card:nth-child(4):hover .about-card-icon svg polygon {
+  transform: rotate(28deg);
 }
 
 .about-card-content {
@@ -770,7 +972,7 @@ section[id],
 .contact-cards-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0.625rem;
   width: 100%;
 }
 
@@ -778,8 +980,8 @@ section[id],
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  padding: 1.125rem 1.25rem;
+  gap: var(--space-sm);
+  padding: 0.78rem 1rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
@@ -810,7 +1012,7 @@ section[id],
 
 .contact-action-title {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: var(--fw-semibold);
   color: var(--text-primary);
   line-height: var(--line-height-tight);
@@ -823,9 +1025,9 @@ section[id],
 
 .contact-action-value {
   font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  line-height: var(--line-height-body);
+  line-height: 1.45;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -842,8 +1044,255 @@ section[id],
   transform: translateX(4px);
 }
 
+.contact-action-card--static:hover {
+  transform: none;
+}
+
+.contact-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.contact-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact-icon-btn:hover {
+  color: var(--accent-primary);
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.contact-copy-btn .icon-check {
+  display: none;
+}
+
+.contact-copy-btn.is-copied {
+  color: #065F46;
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+}
+
+.contact-copy-btn.is-copied .icon-copy {
+  display: none;
+}
+
+.contact-copy-btn.is-copied .icon-check {
+  display: block;
+}
+
+.contact-form-col {
+  position: relative;
+}
+
+.contact-girl-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -14px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.contact-girl-bubble {
+  position: absolute;
+  top: -12px;
+  left: calc(50% + 66px);
+  z-index: 4;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.48rem 1.05rem 0.48rem 0.85rem;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px 12px 12px 4px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+  box-shadow: 0 10px 24px -8px rgba(18, 22, 25, 0.16);
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transform-origin: bottom left;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  white-space: nowrap;
+}
+
+.contact-girl-bubble::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: 8px;
+  width: 10px;
+  height: 10px;
+  background-color: inherit;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+  border-color: inherit;
+  transform: rotate(45deg);
+}
+
+.contact-girl-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.contact-girl-bubble.is-error {
+  background-color: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.contact-girl-bubble.is-success {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+@media (max-width: 639px) {
+  .contact-girl-bubble {
+    left: 50%;
+    top: -38px;
+    transform: translate(-50%, 6px) scale(0.92);
+    border-radius: 12px;
+  }
+
+  .contact-girl-bubble::after {
+    display: none;
+  }
+
+  .contact-girl-bubble.is-visible {
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.contact-girl-svg {
+  display: block;
+  animation: contactGirlBob 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.contact-girl-mouth-sad {
+  display: none;
+}
+
+.contact-girl-svg.is-sad .contact-girl-mouth-happy {
+  display: none;
+}
+
+.contact-girl-svg.is-sad .contact-girl-mouth-sad {
+  display: block;
+}
+
+.contact-girl-brow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.contact-girl-svg.is-sad .contact-girl-brow--left {
+  transform: rotate(-10deg) translateY(-1px);
+}
+
+.contact-girl-svg.is-sad .contact-girl-brow--right {
+  transform: rotate(10deg) translateY(-1px);
+}
+
+.contact-eye-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: contactGirlBlink 5s ease-in-out infinite;
+}
+
+.contact-eye-pupil {
+  transition: transform 60ms linear;
+}
+
 .contact-form-col .contact-form-card {
+  position: relative;
+  z-index: 2;
   margin-bottom: 0;
+  padding: 1.35rem 1.5rem;
+}
+
+.contact-form-col .form-group {
+  margin-bottom: 0.875rem;
+}
+
+.contact-form-col .form-input {
+  padding: 0.55rem 0.85rem;
+  font-size: var(--font-size-sm);
+}
+
+.contact-form-col .form-textarea {
+  min-height: 82px;
+}
+
+.contact-form-col .form-submit-btn {
+  font-size: var(--font-size-sm);
+  padding: 0.625rem 1.25rem;
+  min-height: 40px;
+}
+
+.form-input.is-invalid {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.form-error-msg {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--font-size-xs);
+  color: #B91C1C;
+  font-weight: var(--fw-medium);
+}
+
+.contact-girl-hands {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes contactGirlBob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes contactGirlBlink {
+
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.08);
+  }
 }
 
 /* --- Contact Form Styles --- */
@@ -1046,6 +1495,7 @@ section[id] {
   .contact-cards-grid {
     grid-template-columns: 1fr 1fr;
   }
+
   .contact-card-wide {
     grid-column: 1 / -1;
   }
@@ -1063,7 +1513,10 @@ section[id] {
    =================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

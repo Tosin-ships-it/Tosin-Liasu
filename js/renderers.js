@@ -7,13 +7,23 @@
  * Creates an HTML string for a single project card.
  */
 export function renderProjectCard(project) {
+  const isForce = project.id === 'the-force';
+
   const liveLinkHTML = project.links.liveDemo 
     ? `<a href="${project.links.liveDemo}" class="btn btn-secondary text-small" target="_blank" rel="noopener">Live Demo</a>` 
     : '';
 
   const behanceLinkHTML = project.links.behance 
-    ? `<a href="${project.links.behance}" class="btn btn-secondary text-small" target="_blank" rel="noopener">Behance</a>` 
+    ? `<a href="${project.links.behance}" class="btn ${isForce ? 'btn-primary' : 'btn-secondary'} text-small" target="_blank" rel="noopener">${isForce ? 'View on Behance' : 'Behance'}</a>` 
     : '';
+
+  const caseStudyHTML = isForce
+    ? ''
+    : `<a href="${project.links.caseStudy}" class="btn btn-primary text-small">View Case Study</a>`;
+
+  const actionsHTML = isForce
+    ? `${behanceLinkHTML}${caseStudyHTML}${liveLinkHTML}`
+    : `${caseStudyHTML}${liveLinkHTML}${behanceLinkHTML}`;
 
   return `
     <article class="project-card" id="project-${project.id}">
@@ -28,9 +38,7 @@ export function renderProjectCard(project) {
         <h3 class="card-title">${project.title}</h3>
         <p class="card-description">${project.shortDescription}</p>
         <div class="card-actions">
-          <a href="${project.links.caseStudy}" class="btn btn-primary text-small">View Case Study</a>
-          ${liveLinkHTML}
-          ${behanceLinkHTML}
+          ${actionsHTML}
         </div>
       </div>
     </article>

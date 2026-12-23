@@ -3,30 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ship Log — Tosin Liasu Portfolio</title>
-  <meta name="description" content="Development journal and learning log documenting Tosin Liasu's portfolio and project builds.">
+  <title>Build Journal &amp; Ship Log | Tosin Liasu Portfolio</title>
+  <meta name="description" content="Detailed chronological build journal documenting the architecture, design system, and project milestones of Tosin Liasu's portfolio website.">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/shiplog.css">
 </head>
-<body>
+<body class="slg-page">
 
   <!-- Site Header & Navigation -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="brand-logo">Tosin Liasu</a>
-      
+
       <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
 
-      <nav>
+      <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="index.html#work" class="nav-link">Work</a></li>
           <li><a href="index.html#about" class="nav-link">About</a></li>
-          <li><a href="index.html#building" class="nav-link">Ship Log</a></li>
+          <li><a href="index.html#building" class="nav-link active">Ship Log</a></li>
           <li><a href="index.html#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -34,34 +35,119 @@
   </header>
 
   <main>
-    <!-- Ship Log Header Section -->
-    <section class="section" style="padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+    <!-- Build Journal Hero -->
+    <section class="slg-hero">
       <div class="container">
-        <span class="badge" style="margin-bottom: var(--space-xs);">Development Journal</span>
-        <h1 class="page-title">Ship Log</h1>
-        <p class="lead">
-          Chronological development journal documenting project builds, frontend learning milestones, and AI-assisted workflows.
-        </p>
+        <a href="index.html#building" class="slg-breadcrumb">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Currently Building
+        </a>
+
+        <div class="slg-hero-grid">
+          <div>
+            <span class="badge" style="margin-bottom: var(--space-sm);">Build Journal</span>
+            <h1 class="slg-title">Personal Portfolio Website</h1>
+            <p class="slg-subtitle">
+              A chronological engineering and design log documenting how this portfolio moved from a static token system to modular case studies, live project integrations, and AI-assisted workflows.
+            </p>
+          </div>
+
+          <aside class="slg-spec-card" aria-label="Portfolio build summary">
+            <div>
+              <span class="slg-spec-label">Architecture</span>
+              <span class="slg-spec-value">HTML5, CSS3, ES Modules</span>
+            </div>
+            <div>
+              <span class="slg-spec-label">Design System</span>
+              <span class="slg-spec-value">Custom CSS Tokens</span>
+            </div>
+            <div>
+              <span class="slg-spec-label">Milestones</span>
+              <span class="slg-spec-value" id="slg-total-count">6 Documented Stages</span>
+            </div>
+            <div>
+              <span class="slg-spec-label">Workflow</span>
+              <span class="slg-spec-value">AI-Assisted Building</span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- Ship Log Entries Section -->
-    <section class="section" style="padding-top: 0; padding-bottom: var(--space-3xl);">
-      <div class="container container-reading">
-        <div id="shiplog-entries-container">
+    <!-- Timeline & Filters -->
+    <section class="slg-main" aria-label="Build journal entries">
+      <div class="container">
+        <div class="slg-toolbar">
+          <div class="slg-filter-group" role="group" aria-label="Filter build journal entries">
+            <button type="button" class="slg-filter-btn is-active" data-category="all" aria-pressed="true">All Stages</button>
+            <button type="button" class="slg-filter-btn" data-category="Case Studies" aria-pressed="false">Case Studies</button>
+            <button type="button" class="slg-filter-btn" data-category="Architecture" aria-pressed="false">Architecture</button>
+            <button type="button" class="slg-filter-btn" data-category="Portfolio Build" aria-pressed="false">Portfolio Build</button>
+            <button type="button" class="slg-filter-btn" data-category="Project Build" aria-pressed="false">Project Build</button>
+          </div>
+          <span class="slg-count" id="slg-visible-count">Showing 6 entries</span>
+        </div>
+
+        <div class="slg-timeline" id="shiplog-entries-container">
           <!-- Populated dynamically by JS -->
         </div>
       </div>
     </section>
 
-    <!-- Closing CTA Section -->
-    <section class="section section-contact" id="contact" style="padding-top: var(--space-3xl); padding-bottom: var(--space-3xl);">
-      <div class="container text-center" style="max-width: 680px;">
-        <h2 class="section-title" style="margin-bottom: var(--space-sm);">Have a product in mind?</h2>
-        <p class="text-muted" style="margin-bottom: var(--space-lg); line-height: 1.65;">
-          Whether you’re shaping a new idea, improving an existing experience, or looking for a designer who can work closely with product and development teams, I’d be happy to hear about it.
+    <!-- Portfolio Architecture Overview -->
+    <section class="slg-arch-section" aria-label="Portfolio architecture summary">
+      <div class="container">
+        <span class="badge" style="margin-bottom: var(--space-xs);">Under the Hood</span>
+        <h2 class="section-title" style="margin-bottom: var(--space-xs);">How the portfolio is structured</h2>
+        <p class="text-muted" style="max-width: 64ch; margin-bottom: 0;">
+          Built without frameworks or build steps so every page, style token, and data module stays readable and easy to maintain.
         </p>
-        <a href="contact.html" class="btn btn-primary">Get in touch &rarr;</a>
+
+        <div class="slg-arch-grid">
+          <article class="slg-arch-card">
+            <span class="slg-arch-kicker">Visual System</span>
+            <h3>css/tokens.css &amp; main.css</h3>
+            <p>
+              Centralizes Studio Indigo accents, the lavender-and-white section sequence, fluid clamp() typography, and 8pt spacing rules across all pages.
+            </p>
+          </article>
+
+          <article class="slg-arch-card">
+            <span class="slg-arch-kicker">Data &amp; Rendering</span>
+            <h3>js/data/ &amp; renderers.js</h3>
+            <p>
+              Keeps project metadata and build journal entries in structured ES Modules rendered into clean semantic cards without duplicating HTML.
+            </p>
+          </article>
+
+          <article class="slg-arch-card">
+            <span class="slg-arch-kicker">Dedicated Case Studies</span>
+            <h3>/projects/schoolpass/ &amp; /spendlog/</h3>
+            <p>
+              Standalone static routes tailored to each product's own visual identity, real application screenshots, and direct browser-refresh support.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Section -->
+    <section class="slg-cta-section" id="contact" aria-label="Contact call to action">
+      <div class="container">
+        <div class="slg-cta-banner">
+          <span class="slg-cta-pill">Open to Opportunities</span>
+          <h2 class="slg-cta-title">Have a product in mind?</h2>
+          <p class="slg-cta-text">
+            Whether you’re shaping a new idea, improving an existing experience, or looking for a designer who can work closely with product and development teams, I’d be happy to hear about it.
+          </p>
+          <div class="slg-cta-actions">
+            <a href="index.html#work" class="btn slg-cta-btn-ghost">&larr; View Selected Work</a>
+            <a href="index.html#contact" class="btn slg-cta-btn-primary">Get in touch &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -71,7 +157,7 @@
     <div class="container footer-content">
       <div>
         <strong style="font-family: var(--font-heading); font-size: 1rem; display: block; margin-bottom: 4px;">Tosin Liasu</strong>
-        <p class="text-small text-muted" style="margin-bottom: 0;">UI/UX Designer & Product Builder</p>
+        <p class="text-small text-muted" style="margin-bottom: 0;">UI/UX Designer &amp; Product Builder</p>
       </div>
 
       <ul class="footer-socials">
@@ -89,12 +175,68 @@
   <!-- Script Initialization -->
   <script type="module">
     import { getShipLogEntries } from './js/data/shiplog.js';
-    import { renderShipLogEntries } from './js/renderers.js';
+
+    function renderTimeline(container, entries) {
+      if (!container) return;
+      if (!entries || entries.length === 0) {
+        container.innerHTML = '<p class="text-muted">No build journal entries match this filter.</p>';
+        return;
+      }
+
+      container.innerHTML = entries.map((entry) => `
+        <article class="slg-entry" id="${entry.id}">
+          <div class="slg-entry-rail">
+            <span class="slg-entry-stage">${entry.stage || 'Milestone'}</span>
+            <time class="slg-entry-date" datetime="${entry.date}">${entry.date}</time>
+          </div>
+          <div class="slg-entry-card">
+            <div class="slg-entry-head">
+              <span class="badge">${entry.category}</span>
+            </div>
+            <h2 class="slg-entry-title">${entry.title}</h2>
+            <p class="slg-entry-summary">${entry.summary}</p>
+            ${entry.highlights && entry.highlights.length ? `
+              <ul class="slg-highlights">
+                ${entry.highlights.map((item) => `<li>${item}</li>`).join('')}
+              </ul>
+            ` : ''}
+            <div class="slg-entry-tags">
+              ${(entry.tags || []).map((tag) => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       const container = document.getElementById('shiplog-entries-container');
-      const entries = getShipLogEntries();
-      renderShipLogEntries(container, entries);
+      const countEl = document.getElementById('slg-visible-count');
+      const filterBtns = document.querySelectorAll('.slg-filter-btn');
+      const allEntries = getShipLogEntries();
+
+      function updateView(category) {
+        const filtered = category === 'all'
+          ? allEntries
+          : allEntries.filter((e) => e.category === category);
+        renderTimeline(container, filtered);
+        if (countEl) {
+          countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`;
+        }
+      }
+
+      updateView('all');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+          updateView(btn.getAttribute('data-category'));
+        });
+      });
     });
   </script>
   <script src="js/main.js"></script>

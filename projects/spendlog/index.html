@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendLog | Case Study | Tosin Liasu</title>
+  <meta name="description"
+    content="SpendLog is a lightweight, browser-native personal expense tracker built with HTML5, CSS3, vanilla JavaScript, and localStorage.">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/spendlog-case-study.css">
+</head>
+
+<body class="sl-page">
+
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../../index.html" class="brand-logo">Tosin Liasu</a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
+          <li><a href="../../index.html#about" class="nav-link">About</a></li>
+          <li><a href="../../index.html#building" class="nav-link">Ship Log</a></li>
+          <li><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO -->
+    <section class="sl-hero" id="hero">
+      <div class="container">
+        <a href="../../index.html#work" class="sl-breadcrumb">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Selected Work
+        </a>
+
+        <div class="sl-hero-grid">
+          <div>
+            <span class="sl-eyebrow">01 / Case Study</span>
+            <h1 class="sl-hero-title">SpendLog</h1>
+            <p class="sl-hero-subtitle">A lightweight expense tracker for everyday spending.</p>
+            <p class="sl-lead">
+              SpendLog is a fast, browser-native personal expense tracker built to remove onboarding friction, letting
+              you log daily out-of-pocket expenses in Nigerian Naira (₦), track real-time totals, and filter by date
+              without creating an account.
+            </p>
+
+            <div class="sl-hero-actions">
+              <a href="https://spendlog-gamma.vercel.app/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary">
+                View Live Application
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="https://github.com/Tosin-ships-it/Spendlog" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary">
+                View GitHub Repository
+              </a>
+            </div>
+          </div>
+
+          <aside class="sl-spec-panel" aria-label="Project details">
+            <dl class="sl-spec-list">
+              <div class="sl-spec-row">
+                <dt class="sl-spec-label">Project Type</dt>
+                <dd class="sl-spec-value">Personal Expense Tracker (MVP)</dd>
+              </div>
+              <div class="sl-spec-row">
+                <dt class="sl-spec-label">Architecture</dt>
+                <dd class="sl-spec-value">100% Client-Side (localStorage)</dd>
+              </div>
+              <div class="sl-spec-row">
+                <dt class="sl-spec-label">Currency</dt>
+                <dd class="sl-spec-value">Nigerian Naira (₦ / NGN)</dd>
+              </div>
+              <div class="sl-spec-row">
+                <dt class="sl-spec-label">Built With</dt>
+                <dd class="sl-spec-tags">
+                  <span class="sl-spec-tag">HTML5</span>
+                  <span class="sl-spec-tag">CSS3</span>
+                  <span class="sl-spec-tag">Vanilla JavaScript</span>
+                  <span class="sl-spec-tag">Google Antigravity</span>
+                  <span class="sl-spec-tag">GitHub</span>
+                  <span class="sl-spec-tag">Vercel</span>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <figure>
+          <div class="sl-hero-stage">
+            <div class="sl-browser-window">
+              <div class="sl-browser-bar" aria-hidden="true">
+                <div class="sl-browser-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="sl-browser-title">Spendlog | Personal Expense Tracker</div>
+              </div>
+              <img src="../../assets/images/projects/spendlog/spendlog-desktop.png"
+                alt="SpendLog web application showing the dark Total Spent hero card, Add New Expense form, date filter tabs, and logged Naira expenses"
+                loading="eager">
+            </div>
+          </div>
+          <figcaption class="sl-caption">Actual SpendLog interface showing the dark Total Spent summary, linear entry
+            form, and filtered expense list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02. THE PROBLEM -->
+    <section class="sl-section sl-section--surface" id="the-problem">
+      <div class="container">
+        <div class="sl-problem-grid">
+          <div>
+            <span class="sl-eyebrow">02 / The Problem</span>
+            <h2 class="sl-section-heading">Why logging a quick purchase feels harder than it should.</h2>
+            <p class="sl-lead">
+              Most personal finance tools are built around heavy onboarding and multi-step workflows. When someone
+              simply wants to record lunch or a transit fare on the spot, that overhead gets in the way.
+            </p>
+          </div>
+
+          <div class="sl-friction-list">
+            <div class="sl-friction-row">
+              <span class="sl-friction-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Mandatory accounts before first use</h3>
+                <p>Requiring registration, passwords, and email verification turns a ten-second task into an onboarding
+                  hurdle.</p>
+              </div>
+            </div>
+
+            <div class="sl-friction-row">
+              <span class="sl-friction-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Heavy setup for simple cash purchases</h3>
+                <p>Complex setup steps and multi-screen forms are unnecessary when you only need to jot down daily
+                  out-of-pocket spending.</p>
+              </div>
+            </div>
+
+            <div class="sl-friction-row">
+              <span class="sl-friction-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Cluttered interfaces that bury the basics</h3>
+                <p>Dense dashboards can make adding a single expense and checking how much you have spent feel slower
+                  than keeping a mental note.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. THE SOLUTION -->
+    <section class="sl-section" id="the-solution">
+      <div class="container">
+        <span class="sl-eyebrow">03 / The Solution</span>
+        <h2 class="sl-section-heading">Three steps, one focused flow.</h2>
+        <p class="sl-lead">
+          SpendLog strips daily expense tracking down to a single linear loop directly in the browser, with zero sign-up
+          required.
+        </p>
+
+        <div class="sl-flow-track">
+          <article class="sl-flow-step">
+            <div class="sl-flow-marker">
+              <span class="sl-flow-num">01</span>
+              <span class="sl-flow-line" aria-hidden="true"></span>
+            </div>
+            <h3>Add an expense</h3>
+            <p>
+              Open the page and enter what you spent on, the amount in Nigerian Naira (<span class="sl-fun-num" data-base="3500" data-fun="8888">₦3,500.00</span>), and a spending category with zero sign-up.
+            </p>
+          </article>
+
+          <article class="sl-flow-step">
+            <div class="sl-flow-marker">
+              <span class="sl-flow-num">02</span>
+              <span class="sl-flow-line" aria-hidden="true"></span>
+            </div>
+            <h3>See the total update</h3>
+            <p>
+              The dark Total Spent banner updates immediately (<span class="sl-fun-num" data-base="20300" data-fun="50000">₦20,300.00</span>) as items are added, deleted, or filtered, keeping the active date badge in sync.
+            </p>
+          </article>
+
+          <article class="sl-flow-step">
+            <div class="sl-flow-marker">
+              <span class="sl-flow-num">03</span>
+              <span class="sl-flow-line" aria-hidden="true"></span>
+            </div>
+            <h3>Review spending</h3>
+            <p>
+              Inspect logged items in the list below with local timestamps, switch across <span class="sl-fun-num sl-fun-num--fixed" data-cycle="All,Today,This Week,This Month">All</span> date tabs, or delete entries instantly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. DESIGN DECISIONS -->
+    <section class="sl-section sl-section--surface" id="design-decisions">
+      <div class="container">
+        <span class="sl-eyebrow">04 / Design Decisions</span>
+        <h2 class="sl-section-heading">Intentional choices for clarity and speed.</h2>
+        <p class="sl-lead">
+          Every layout and interaction decision in SpendLog was shaped to keep daily logging fast, readable, and
+          consistent.
+        </p>
+
+        <div class="sl-decisions-layout">
+          <div class="sl-decisions-rows">
+            <div class="sl-decision-item">
+              <div class="sl-decision-num">01</div>
+              <div class="sl-decision-content">
+                <div class="sl-decision-head">
+                  <h3>Freeform description + structured category</h3>
+                  <span class="sl-decision-tag">Clarity</span>
+                </div>
+                <p>
+                  Categories alone lack specificity, while freeform text alone makes grouping messy. Pairing a description input (like "Chicken Republic lunch") with a category selector gives both exact clarity and clean organization.
+                </p>
+              </div>
+            </div>
+
+            <div class="sl-decision-item">
+              <div class="sl-decision-num">02</div>
+              <div class="sl-decision-content">
+                <div class="sl-decision-head">
+                  <h3>Single-column layout centered at 600px</h3>
+                  <span class="sl-decision-tag">Layout</span>
+                </div>
+                <p>
+                  Instead of a multi-column dashboard, SpendLog uses one linear column matching how people use it: check total, log expense, review list. The same flow works naturally on both desktop and mobile.
+                </p>
+              </div>
+            </div>
+
+            <div class="sl-decision-item">
+              <div class="sl-decision-num">03</div>
+              <div class="sl-decision-content">
+                <div class="sl-decision-head">
+                  <h3>Dark Total Spent card synced with filters</h3>
+                  <span class="sl-decision-tag">Feedback</span>
+                </div>
+                <p>
+                  The dark slate (<code>#0F172A</code>) summary card anchors the primary metric at the top and updates its badge (such as <code>All Time</code> or <code>This Month</code>) so the total always matches the filtered list below.
+                </p>
+              </div>
+            </div>
+
+            <div class="sl-decision-item">
+              <div class="sl-decision-num">04</div>
+              <div class="sl-decision-content">
+                <div class="sl-decision-head">
+                  <h3>Date filters anchored in Expenses header</h3>
+                  <span class="sl-decision-tag">Proximity</span>
+                </div>
+                <p>
+                  Exposed pill tabs (<em>All</em>, <em>Today</em>, <em>This Week</em>, <em>This Month</em>) sit directly above the expense list rather than inside a hidden dropdown, keeping controls adjacent to the items they filter.
+                </p>
+              </div>
+            </div>
+
+            <div class="sl-decision-item">
+              <div class="sl-decision-num">05</div>
+              <div class="sl-decision-content">
+                <div class="sl-decision-head">
+                  <h3>Local browser storage over user accounts</h3>
+                  <span class="sl-decision-tag">Zero-Friction</span>
+                </div>
+                <p>
+                  Persisting records in <code>localStorage</code> under <code>spendlog_expenses</code> removes registration friction and keeps data in the user's browser without sending it to a server.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sl-decisions-aside">
+            <!-- Interactive Mini Sync Demo -->
+            <div class="sl-sync-demo" aria-label="Interactive Total Spent and date filter preview">
+              <div class="sl-mini-hero-preview">
+                <div class="sl-mini-hero-label">
+                  TOTAL SPENT <span class="sl-mini-hero-badge" id="sl-demo-badge">All Time</span>
+                </div>
+                <div class="sl-mini-hero-amount" id="sl-demo-total">₦20,300.00</div>
+              </div>
+
+              <div class="sl-demo-filters" role="group" aria-label="Try SpendLog date filters">
+                <button type="button" class="sl-demo-tab is-active" data-label="All Time" data-amount="20300">All</button>
+                <button type="button" class="sl-demo-tab" data-label="Today" data-amount="8300">Today</button>
+                <button type="button" class="sl-demo-tab" data-label="This Week" data-amount="20300">This Week</button>
+                <button type="button" class="sl-demo-tab" data-label="This Month" data-amount="20300">This Month</button>
+              </div>
+              <p class="sl-demo-hint">Click a filter tab to see the Total Spent card sync.</p>
+            </div>
+
+            <!-- 8 Spending Categories -->
+            <div class="sl-categories-panel">
+              <div class="sl-categories-head">
+                <span class="sl-categories-title">Taxonomy</span>
+                <span class="sl-categories-count">8 Categories</span>
+              </div>
+              <p class="text-small text-muted" style="margin-bottom: 0;">
+                Expanded from an initial five-item list so everyday purchases fit naturally without falling back to "Other".
+              </p>
+              <div class="sl-categories-grid">
+                <span class="sl-category-pill">Food &amp; Dining</span>
+                <span class="sl-category-pill">Transport</span>
+                <span class="sl-category-pill">Bills &amp; Utilities</span>
+                <span class="sl-category-pill">Shopping</span>
+                <span class="sl-category-pill">Health &amp; Personal Care</span>
+                <span class="sl-category-pill">Education</span>
+                <span class="sl-category-pill">Entertainment &amp; Leisure</span>
+                <span class="sl-category-pill">Other</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. FROM DESIGN TO DEVELOPMENT -->
+    <section class="sl-section sl-section--slate" id="design-to-development">
+      <div class="container">
+        <span class="sl-eyebrow">05 / From Design to Development</span>
+        <h2 class="sl-section-heading">Built with core web fundamentals.</h2>
+        <p class="sl-lead">
+          SpendLog was implemented directly with semantic HTML, custom CSS, and vanilla JavaScript, using Google
+          Antigravity as an AI-assisted development partner to iterate, test edge cases, and refine code quality.
+        </p>
+
+        <div class="sl-dev-grid">
+          <article class="sl-dev-card">
+            <span class="sl-dev-file">index.html</span>
+            <h3>Semantic markup &amp; accessible structure</h3>
+            <p>
+              Structured with landmark elements (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>,
+              <code>&lt;section&gt;</code>), explicit <code>&lt;label for&gt;</code> bindings, and a clear form-to-list
+              document order.
+            </p>
+          </article>
+
+          <article class="sl-dev-card">
+            <span class="sl-dev-file">style.css</span>
+            <h3>Design tokens &amp; Plus Jakarta Sans</h3>
+            <p>
+              Defined CSS custom properties for SpendLog's soft slate background (<code>#F8FAFC</code>), dark hero card
+              (<code>#0F172A</code>), deep indigo accent (<code>#4F46E5</code>), and responsive single-column spacing.
+            </p>
+          </article>
+
+          <article class="sl-dev-card">
+            <span class="sl-dev-file">app.js</span>
+            <h3>State-first vanilla JavaScript</h3>
+            <p>
+              Maintains expenses in an in-memory array synchronized with <code>localStorage</code>, separating data
+              updates from DOM rendering and currency formatting.
+            </p>
+          </article>
+
+          <article class="sl-dev-card">
+            <span class="sl-dev-file">Google Antigravity</span>
+            <h3>AI-assisted development partner</h3>
+            <p>
+              Used Google Antigravity to explore implementation options, review technical decisions, and catch subtle
+              bugs while keeping every UX choice grounded in user needs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CHALLENGES AND REFINEMENTS -->
+    <section class="sl-section sl-section--surface" id="challenges">
+      <div class="container">
+        <span class="sl-eyebrow">06 / Challenges &amp; Refinements</span>
+        <h2 class="sl-section-heading">Details resolved during browser testing.</h2>
+        <p class="sl-lead">
+          Testing the working application in the browser surfaced several practical edge cases that shaped the final
+          implementation.
+        </p>
+
+        <div class="sl-challenges-grid">
+          <article class="sl-challenge-card">
+            <h3>Amount formatting and validation</h3>
+            <p>
+              Standard number fields rejected comma-separated amounts like 8,000 and showed distracting browser arrows. Updating the field to accept natural text entry, open a numeric keypad on mobile, validate clean decimal values, and format totals in Nigerian Naira made entering prices feel effortless.
+            </p>
+          </article>
+
+          <article class="sl-challenge-card">
+            <h3>Local-time date filtering</h3>
+            <p>
+              Early date checks risked shifting late-night expenses into the wrong day across time zones. Matching each saved timestamp against the person's local calendar ensures Today, This Week (Monday through Sunday), and This Month always show the right entries.
+            </p>
+          </article>
+
+          <article class="sl-challenge-card">
+            <h3>Safe rendering</h3>
+            <p>
+              Since people can type any purchase description into the form, every entry is cleaned before appearing in the expense list so unexpected text or symbols can never break the page layout.
+            </p>
+          </article>
+
+          <article class="sl-challenge-card">
+            <h3>Accessibility improvements</h3>
+            <p>
+              Added polite screen-reader announcements whenever the total spent updates, along with clear active-state indicators on the date filter tabs so everyone can hear which time window is currently selected.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. THE OUTCOME -->
+    <section class="sl-section" id="outcome">
+      <div class="container">
+        <span class="sl-eyebrow">07 / The Outcome</span>
+        <h2 class="sl-section-heading">Focused, responsive, and built to ship.</h2>
+        <p class="sl-lead">
+          SpendLog delivers a complete, zero-friction personal expense tracker across desktop and mobile browsers,
+          stored locally with no backend dependencies.
+        </p>
+
+        <div class="sl-outcome-showcase">
+          <figure>
+            <div class="sl-device-stage">
+              <div class="sl-browser-window"
+                style="box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.12); border: 1px solid #E2E8F0;">
+                <div class="sl-browser-bar" aria-hidden="true">
+                  <div class="sl-browser-dots"><span></span><span></span><span></span></div>
+                  <div class="sl-browser-title">Desktop View (600px Centered Column)</div>
+                </div>
+                <img src="../../assets/images/projects/spendlog/spendlog-desktop.png"
+                  alt="SpendLog desktop view showing Total Spent, Add New Expense form, and Expenses list">
+              </div>
+            </div>
+            <figcaption class="sl-caption">Desktop presentation: linear 600px centered flow.</figcaption>
+          </figure>
+
+          <figure>
+            <div class="sl-phone-frame">
+              <div class="sl-phone-screen">
+                <img src="../../assets/images/projects/spendlog/spendlog-mobile.png"
+                  alt="SpendLog mobile view showing responsive Total Spent card, form inputs, and filterable expense list">
+              </div>
+            </div>
+            <figcaption class="sl-caption">Mobile presentation: touch-friendly inputs and decimal keypad support.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="sl-reflection-row">
+          <div class="sl-reflection-box">
+            <h3>Honest Scope &amp; Limitations</h3>
+            <p>
+              As a client-side MVP built on <code>localStorage</code>, expenses are tied to a single browser and device,
+              and clearing browser data removes saved records. Keeping the scope intentionally focused avoided backend
+              overhead while proving the core logging workflow.
+            </p>
+          </div>
+
+          <div class="sl-reflection-box">
+            <h3>Project Reflection</h3>
+            <p>
+              Building SpendLog from structure to interactive JavaScript strengthened how I think about edge cases
+              during design: details like comma input, local timezone boundaries, and screen reader states directly
+              shape how usable an interface feels.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="sl-cta-section" aria-label="Repository and portfolio navigation">
+      <div class="container">
+        <div class="sl-cta-inner">
+          <h2>Explore SpendLog &amp; more work</h2>
+          <p>
+            Inspect the source code on GitHub or return to Selected Work to view other case studies.
+          </p>
+          <div class="sl-cta-actions">
+            <a href="../../index.html#work" class="btn sl-btn-outline">&larr; Back to Selected Work</a>
+            <a href="https://github.com/Tosin-ships-it/Spendlog" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">
+              View GitHub Repository
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong style="font-family: var(--font-heading); font-size: 1rem; display: block; margin-bottom: 4px;">Tosin
+          Liasu</strong>
+        <p class="text-small text-muted" style="margin-bottom: 0;">UI/UX Designer &amp; Product Builder</p>
+      </div>
+
+      <ul class="footer-socials">
+        <li><a
+            href="https://www.linkedin.com/in/tosin-liasu-b92425113?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+            target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Tosin-ships-it" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://be.net/tl332" target="_blank" rel="noopener">Behance</a></li>
+      </ul>
+
+      <div class="footer-copy">
+        &copy; 2026 Tosin Liasu. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const fmt = new Intl.NumberFormat('en-NG', {
+        style: 'currency',
+        currency: 'NGN',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      function animateValue(el, target) {
+        const start = Number(el.dataset.current ?? el.dataset.base);
+        const duration = 380;
+        const startTime = performance.now();
+        if (el._raf) cancelAnimationFrame(el._raf);
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = start + (target - start) * eased;
+          el.dataset.current = val;
+          el.textContent = fmt.format(val);
+          if (progress < 1) {
+            el._raf = requestAnimationFrame(tick);
+          } else {
+            el.dataset.current = target;
+            el.textContent = fmt.format(target);
+          }
+        }
+        el._raf = requestAnimationFrame(tick);
+      }
+      document.querySelectorAll('.sl-flow-step').forEach((step) => {
+        const numEl = step.querySelector('[data-fun]');
+        if (numEl) {
+          step.addEventListener('mouseenter', () => animateValue(numEl, Number(numEl.dataset.fun)));
+          step.addEventListener('mouseleave', () => animateValue(numEl, Number(numEl.dataset.base)));
+        }
+        const cycleEl = step.querySelector('[data-cycle]');
+        if (cycleEl) {
+          const items = cycleEl.dataset.cycle.split(',');
+          let idx = 0;
+          step.addEventListener('mouseenter', () => {
+            if (cycleEl._timer) clearInterval(cycleEl._timer);
+            idx = 1;
+            cycleEl.textContent = items[idx];
+            cycleEl._timer = setInterval(() => {
+              idx = (idx + 1) % items.length;
+              cycleEl.textContent = items[idx];
+            }, 650);
+          });
+          step.addEventListener('mouseleave', () => {
+            if (cycleEl._timer) clearInterval(cycleEl._timer);
+            cycleEl.textContent = items[0];
+          });
+        }
+      });
+        const demoBadge = document.getElementById('sl-demo-badge');
+        const demoTotal = document.getElementById('sl-demo-total');
+        if (demoBadge && demoTotal) {
+          document.querySelectorAll('.sl-demo-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('.sl-demo-tab').forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              demoBadge.textContent = btn.dataset.label;
+              demoTotal.textContent = fmt.format(Number(btn.dataset.amount));
+            });
+          });
+        }
+    })();
+  </script>
+</body>
+
+</html>

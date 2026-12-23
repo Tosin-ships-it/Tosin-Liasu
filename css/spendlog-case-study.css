@@ -1,0 +1,858 @@
+/* -------------------------------------------------------------------
+   SpendLog Case Study | Editorial Stylesheet
+   Extends css/main.css while expressing SpendLog's own visual identity:
+   Soft Slate (#F8FAFC) | Deep Slate (#0F172A) | Indigo (#4F46E5)
+   ------------------------------------------------------------------- */
+
+.sl-page {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+.sl-page .site-header {
+  background-color: rgba(248, 250, 252, 0.94);
+  border-bottom-color: #E2E8F0;
+}
+
+/* Section Cadence */
+.sl-section {
+  padding-top: clamp(3.5rem, 6vw, 5.25rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sl-section--surface {
+  background-color: #FFFFFF;
+}
+
+.sl-section--slate {
+  background-color: #F1F5F9;
+}
+
+/* Breadcrumb */
+.sl-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--fw-medium);
+  color: #64748B;
+  margin-bottom: var(--space-lg);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sl-breadcrumb:hover {
+  color: #4F46E5;
+}
+
+/* Eyebrow & Headings */
+.sl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--fw-medium);
+  color: #4F46E5;
+  background-color: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.sl-section-heading {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.15;
+  color: #0F172A;
+  margin-bottom: var(--space-xs);
+}
+
+.sl-lead {
+  font-size: clamp(0.95rem, 1.05vw, 1.03125rem);
+  line-height: 1.65;
+  color: #475569;
+  max-width: 66ch;
+}
+
+/* -------------------------------------------------------------------
+   01. HERO
+   ------------------------------------------------------------------- */
+.sl-hero {
+  padding-top: var(--space-lg);
+  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sl-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  margin-bottom: var(--space-2xl);
+}
+
+@media (min-width: 960px) {
+  .sl-hero-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.sl-hero-title {
+  font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: #0F172A;
+  margin-bottom: 0.35rem;
+}
+
+.sl-hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1875rem, 2vw, 1.45rem);
+  font-weight: var(--fw-medium);
+  color: #4F46E5;
+  margin-bottom: var(--space-md);
+  line-height: 1.35;
+}
+
+.sl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* SpendLog Spec Panel */
+.sl-spec-panel {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+}
+
+.sl-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.sl-spec-row {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sl-spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.sl-spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748B;
+  margin-bottom: 3px;
+}
+
+.sl-spec-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--fw-medium);
+  color: #0F172A;
+  margin: 0;
+}
+
+.sl-spec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+
+.sl-spec-tag {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  color: #334155;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+}
+
+/* Hero Interface Showcase (Dark Slate Stage echoing SpendLog's Hero Card) */
+.sl-hero-stage {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.22) 0%, transparent 45%),
+    #0F172A;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 56px -16px rgba(15, 23, 42, 0.25);
+}
+
+.sl-browser-window {
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+}
+
+.sl-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.6rem 1rem;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sl-browser-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.sl-browser-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #CBD5E1;
+}
+
+.sl-browser-title {
+  margin: 0 auto;
+  padding: 0.2rem 0.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #64748B;
+}
+
+.sl-browser-window img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* -------------------------------------------------------------------
+   02. THE PROBLEM (Asymmetric Split + Friction Points)
+   ------------------------------------------------------------------- */
+.sl-problem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .sl-problem-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.sl-friction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sl-friction-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  align-items: start;
+}
+
+.sl-friction-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #EEF2FF;
+  color: #4F46E5;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sl-friction-row h3 {
+  font-size: 1.03125rem;
+  margin-bottom: 4px;
+}
+
+.sl-friction-row p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------------
+   03. THE SOLUTION (Clean 3-Step Horizontal Flow Track)
+   ------------------------------------------------------------------- */
+.sl-flow-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+@media (min-width: 820px) {
+  .sl-flow-track {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.sl-flow-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.sl-flow-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1.5px solid #0F172A;
+  color: #0F172A;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sl-flow-step:hover .sl-flow-num {
+  background-color: #4F46E5;
+  border-color: #4F46E5;
+  color: #FFFFFF;
+}
+
+.sl-flow-line {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .sl-flow-line {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background-color: #E2E8F0;
+    opacity: 0.75;
+  }
+}
+
+.sl-flow-step h3 {
+  font-size: 1.1875rem;
+  color: #0F172A;
+  margin-bottom: var(--space-xs);
+}
+
+.sl-flow-step p {
+  font-size: 0.9375rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.sl-fun-num {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #4F46E5;
+  background-color: #EEF2FF;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.sl-fun-num--fixed {
+  display: inline-block;
+  width: 13ch;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------------
+   04. DESIGN DECISIONS (Numbered Spec Rows + Interactive Sync Demo)
+   ------------------------------------------------------------------- */
+.sl-decisions-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .sl-decisions-layout {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-2xl);
+  }
+}
+
+.sl-decisions-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sl-decision-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: var(--space-sm);
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: #F8FAFC;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sl-decision-item:hover {
+  background-color: #FFFFFF;
+  border-color: #E2E8F0;
+}
+
+.sl-decision-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: #EEF2FF;
+  color: #4F46E5;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.sl-decision-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sl-decision-item h3 {
+  font-size: 1.03125rem;
+  margin-bottom: 0;
+  color: #0F172A;
+}
+
+.sl-decision-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #64748B;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.sl-decision-item p {
+  font-size: 0.8875rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.sl-decisions-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Interactive Mini Sync Demo */
+.sl-sync-demo {
+  padding: var(--space-md);
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+}
+
+.sl-mini-hero-preview {
+  padding: 1.25rem 1rem;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.25);
+}
+
+.sl-mini-hero-label {
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sl-mini-hero-badge {
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+  font-size: 0.625rem;
+}
+
+.sl-mini-hero-amount {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-demo-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: var(--space-sm);
+  padding: 4px;
+  background-color: #E2E8F0;
+  border-radius: 8px;
+}
+
+.sl-demo-tab {
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.25rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  color: #475569;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.sl-demo-tab:hover {
+  color: #0F172A;
+}
+
+.sl-demo-tab.is-active {
+  background-color: #FFFFFF;
+  color: #4F46E5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.sl-demo-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #64748B;
+  text-align: center;
+  margin: var(--space-xs) 0 0;
+}
+
+/* 8 Categories Panel */
+.sl-categories-panel {
+  padding: var(--space-lg);
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+}
+
+.sl-categories-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.sl-categories-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4F46E5;
+}
+
+.sl-categories-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #64748B;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.sl-categories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: var(--space-sm);
+}
+
+.sl-category-pill {
+  padding: 0.35rem 0.7rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium);
+  color: #0F172A;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sl-category-pill:hover {
+  border-color: #C7D2FE;
+  color: #4F46E5;
+}
+
+/* -------------------------------------------------------------------
+   05. FROM DESIGN TO DEVELOPMENT (Architecture & AI Workflow)
+   ------------------------------------------------------------------- */
+.sl-dev-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .sl-dev-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sl-dev-card {
+  padding: var(--space-lg);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+}
+
+.sl-dev-file {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #4F46E5;
+  background-color: #EEF2FF;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.sl-dev-card h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 6px;
+}
+
+.sl-dev-card p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.62;
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------------
+   06. CHALLENGES AND REFINEMENTS (2x2 Technical Grid)
+   ------------------------------------------------------------------- */
+.sl-challenges-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .sl-challenges-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+.sl-challenge-card {
+  padding: var(--space-lg);
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 2px solid #C7D2FE;
+  border-radius: var(--radius-sm);
+}
+
+.sl-challenge-card h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 6px;
+}
+
+.sl-challenge-card p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.62;
+  margin-bottom: 0;
+}
+
+.sl-challenge-card code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background-color: #E2E8F0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: #0F172A;
+}
+
+/* -------------------------------------------------------------------
+   07. THE OUTCOME (Desktop + Mobile Showcase & Reflection)
+   ------------------------------------------------------------------- */
+.sl-outcome-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .sl-outcome-showcase {
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+}
+
+.sl-device-stage {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+.sl-phone-frame {
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 8px;
+  background-color: #0F172A;
+  border-radius: 28px;
+  box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.25);
+}
+
+.sl-phone-screen {
+  border-radius: 21px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.sl-phone-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sl-caption {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: #64748B;
+  margin-top: var(--space-xs);
+  text-align: center;
+}
+
+.sl-reflection-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid #E2E8F0;
+}
+
+@media (min-width: 768px) {
+  .sl-reflection-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.sl-reflection-box {
+  padding: var(--space-lg);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+}
+
+.sl-reflection-box h3 {
+  font-size: 1.0625rem;
+  margin-bottom: var(--space-xs);
+}
+
+.sl-reflection-box p {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* Closing Portfolio CTA */
+.sl-cta-section {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.sl-cta-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sl-cta-inner h2 {
+  color: #FFFFFF;
+  margin-bottom: var(--space-xs);
+}
+
+.sl-cta-inner p {
+  color: #94A3B8;
+  margin-bottom: var(--space-lg);
+}
+
+.sl-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.sl-btn-outline {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sl-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}

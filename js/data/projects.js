@@ -16,13 +16,13 @@ export const projects = [
     tagline: "A school-parent platform that brings school information and child records into one place.",
     shortDescription: "A school-parent platform that brings school information and your child’s records into one place.",
     role: "UI/UX Designer",
-    year: "Incoming",
+    year: "2026",
     tools: ["Figma", "UI/UX Design"],
-    coverImage: "assets/images/projects/schoolpass/cover.jpg",
-    coverAlt: "SchoolPass student access platform cover",
+    coverImage: "assets/images/projects/schoolpass/cover-landing.png",
+    coverAlt: "SchoolPass public landing page interface preview",
     tags: ["UI/UX Design", "Product Design"],
     links: {
-      caseStudy: "case-study.html?id=schoolpass",
+      caseStudy: "projects/schoolpass/",
       liveDemo: "",
       github: "",
       behance: ""
@@ -46,11 +46,11 @@ export const projects = [
     role: "UI/UX Designer & Frontend Developer",
     year: "2026",
     tools: ["Figma", "HTML5", "CSS3", "JavaScript", "Git/GitHub"],
-    coverImage: "assets/images/projects/spendlog/cover.jpg",
-    coverAlt: "SpendLog project interface cover screenshot",
+    coverImage: "assets/images/projects/spendlog/cover-real.png",
+    coverAlt: "SpendLog expense tracker interface preview",
     tags: ["UI/UX Design", "Frontend Implementation", "JavaScript App"],
     links: {
-      caseStudy: "case-study.html?id=spendlog",
+      caseStudy: "projects/spendlog/",
       liveDemo: "", // To be populated when deployed
       github: "",   // To be populated with repository link
       behance: ""
@@ -91,8 +91,8 @@ export const projects = [
     role: "UI/UX Designer",
     year: "2026",
     tools: ["Figma", "Wireframing", "UI Design"],
-    coverImage: "assets/images/projects/the-force/cover.jpg",
-    coverAlt: "The Force product design case study cover",
+    coverImage: "assets/images/projects/the-force/cover-real.png",
+    coverAlt: "The Force dashboard interface preview",
     tags: ["UI/UX Design", "Product Design", "Figma"],
     links: {
       caseStudy: "case-study.html?id=the-force",
