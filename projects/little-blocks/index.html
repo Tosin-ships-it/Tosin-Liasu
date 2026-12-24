@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Blocks — Tosin Liasu</title>
+  <meta name="description" content="Little Blocks — a browser-based 3D building playground by Tosin Liasu.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lb-page">
+
+  <header class="lb-header">
+    <div class="lb-header-inner">
+      <a href="../../index.html" class="lb-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Portfolio
+      </a>
+
+      <div class="lb-title-group">
+        <h1 class="lb-title">Little Blocks</h1>
+        <span class="lb-badge">3D Playground</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="lb-main">
+    <div class="lb-stage" id="lb-stage">
+      <canvas id="lb-canvas" class="lb-canvas" aria-label="Little Blocks 3D building platform"></canvas>
+      <div id="lb-fallback" class="lb-fallback" hidden>
+        <p>WebGL is required to view the 3D scene in Little Blocks.</p>
+      </div>
+
+      <div class="lb-counter" id="lb-counter" aria-live="polite">
+        <span class="lb-counter-dot" aria-hidden="true"></span>
+        <span id="lb-block-count">1</span>
+        <span id="lb-block-label">block</span>
+      </div>
+
+      <button type="button" class="lb-challenges-btn" id="lb-challenges-btn" aria-expanded="false" aria-controls="lb-challenge-picker">
+        <svg class="lb-challenges-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span id="lb-challenges-btn-label">Challenges</span>
+        <svg class="lb-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <aside class="lb-challenge-picker" id="lb-challenge-picker" aria-label="Build challenges" hidden>
+        <div class="lb-picker-header">
+          <div>
+            <h2 class="lb-picker-title">Build Challenges</h2>
+            <p class="lb-picker-subtitle">Optional prompts — or build freely anytime.</p>
+          </div>
+          <button type="button" class="lb-icon-close" id="lb-picker-close" aria-label="Close challenges">&times;</button>
+        </div>
+        <div class="lb-picker-list" id="lb-picker-list"></div>
+        <div class="lb-picker-footer">
+          <button type="button" class="lb-freebuild-btn" id="lb-picker-freebuild">Free Build Mode</button>
+        </div>
+      </aside>
+
+      <aside class="lb-challenge-hud" id="lb-challenge-hud" aria-label="Active challenge" hidden>
+        <div class="lb-hud-header">
+          <div>
+            <span class="lb-hud-kicker">Challenge</span>
+            <h2 class="lb-hud-title" id="lb-hud-title"></h2>
+          </div>
+          <div class="lb-hud-header-right">
+            <div class="lb-hud-stars" id="lb-hud-stars" aria-label="Stars earned"></div>
+            <button type="button" class="lb-hud-collapse" id="lb-hud-collapse" aria-expanded="true" aria-label="Toggle challenge details">Hide</button>
+          </div>
+        </div>
+
+        <div class="lb-hud-body" id="lb-hud-body">
+          <ul class="lb-hud-objectives" id="lb-hud-objectives"></ul>
+
+          <details class="lb-inspiration" id="lb-hud-inspiration">
+            <summary class="lb-inspiration-summary">Inspiration</summary>
+            <figure class="lb-inspiration-figure">
+              <div class="lb-inspiration-art" id="lb-hud-art"></div>
+              <figcaption class="lb-inspiration-caption">Inspiration — build it your own way</figcaption>
+            </figure>
+          </details>
+
+          <div class="lb-hud-complete" id="lb-hud-complete" hidden>
+            <span class="lb-hud-complete-text">Challenge complete! 3/3 ★</span>
+            <button type="button" class="lb-hud-next-btn" id="lb-hud-next" hidden>Next Challenge &rarr;</button>
+          </div>
+
+          <div class="lb-hud-actions">
+            <button type="button" class="lb-hud-btn" id="lb-hud-replay">Replay</button>
+            <button type="button" class="lb-hud-btn lb-hud-btn--secondary" id="lb-hud-freebuild">Free Build</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lb-toast" id="lb-toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="lb-confirm-bar" id="lb-confirm-bar" hidden>
+        <button type="button" id="lb-confirm-place" class="lb-confirm-btn lb-confirm-btn--primary">Place Block</button>
+        <button type="button" id="lb-confirm-cancel" class="lb-confirm-btn lb-confirm-btn--cancel" aria-label="Cancel placement">Cancel</button>
+      </div>
+
+      <div class="lb-toolbar" role="toolbar" aria-label="Building tools">
+        <div class="lb-toolbar-row lb-toolbar-row--shapes">
+          <button type="button" id="lb-tool-block" class="lb-tool-btn is-active" aria-pressed="true" title="Active block">
+            <span class="lb-swatch" id="lb-active-swatch" aria-hidden="true"></span>
+            <span id="lb-active-shape-label">Cube</span>
+          </button>
+
+          <div class="lb-shape-tabs" id="lb-shape-tabs" role="tablist" aria-label="Shape categories">
+            <button type="button" class="lb-cat-tab is-active" role="tab" data-category="basic" aria-selected="true">Basic</button>
+            <button type="button" class="lb-cat-tab" role="tab" data-category="geometric" aria-selected="false">Geometric</button>
+            <button type="button" class="lb-cat-tab" role="tab" data-category="special" aria-selected="false">Special</button>
+          </div>
+
+          <div class="lb-shapes" id="lb-shapes" role="group" aria-label="Block shapes"></div>
+
+          <div class="lb-prism-lengths" id="lb-prism-lengths" role="group" aria-label="Triangular prism length" hidden></div>
+          <div class="lb-prism-lengths" id="lb-pyramid-sizes" role="group" aria-label="Pyramid base size" hidden></div>
+          <div class="lb-prism-lengths" id="lb-stair-sizes" role="group" aria-label="Staircase size" hidden></div>
+          <div class="lb-prism-lengths" id="lb-door-sizes" role="group" aria-label="Door size" hidden></div>
+          <div class="lb-prism-lengths" id="lb-window-sizes" role="group" aria-label="Window size" hidden></div>
+          <div class="lb-prism-lengths" id="lb-arch-sizes" role="group" aria-label="Arch size" hidden></div>
+          <div class="lb-prism-lengths" id="lb-wedge-sizes" role="group" aria-label="Wedge size" hidden></div>
+        </div>
+
+        <div class="lb-toolbar-row lb-toolbar-row--tools">
+          <button type="button" id="lb-btn-rotate" class="lb-tool-btn lb-tool-btn--icon" aria-label="Rotate block 90 degrees" title="Rotate 90°" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span class="lb-rotate-label" id="lb-rotate-label">0°</span>
+          </button>
+
+          <span class="lb-toolbar-divider" aria-hidden="true"></span>
+
+          <div class="lb-palette" id="lb-palette" role="group" aria-label="Block colours"></div>
+
+          <span class="lb-toolbar-divider" aria-hidden="true"></span>
+
+          <button type="button" id="lb-tool-remove" class="lb-tool-btn" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            <span>Remove</span>
+          </button>
+          <button type="button" id="lb-tool-orbit" class="lb-tool-btn" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10"></path>
+              <path d="M22 2v6h-6"></path>
+            </svg>
+            <span>Orbit</span>
+          </button>
+
+          <span class="lb-toolbar-divider" aria-hidden="true"></span>
+
+          <button type="button" id="lb-btn-undo" class="lb-tool-btn lb-tool-btn--icon" aria-label="Undo" title="Undo" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 14L4 9l5-5"></path>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+            </svg>
+          </button>
+          <button type="button" id="lb-btn-redo" class="lb-tool-btn lb-tool-btn--icon" aria-label="Redo" title="Redo" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 14l5-5-5-5"></path>
+              <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path>
+            </svg>
+          </button>
+          <button type="button" id="lb-btn-clear" class="lb-tool-btn" aria-label="Clear all blocks" title="Clear platform">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M6 6l1 14h10l1-14"></path>
+            </svg>
+            <span>Clear</span>
+          </button>
+
+          <span class="lb-hint" id="lb-hint">Drag to orbit · Scroll to zoom · Click to place</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
