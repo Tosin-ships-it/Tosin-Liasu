@@ -753,17 +753,19 @@
             </p>
 
             <div class="sp-experience-image sp-dev-visual">
-              <div class="sp-image-window">
-                <div class="sp-browser-chrome" aria-hidden="true">
-                  <div class="sp-browser-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+              <button type="button" class="sp-dev-zoom-btn" id="sp-dev-zoom-btn" aria-label="View larger From Figma to Working Application screenshot">
+                <div class="sp-image-window">
+                  <div class="sp-browser-chrome" aria-hidden="true">
+                    <div class="sp-browser-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="sp-browser-url">From Figma to Working Application</div>
                   </div>
-                  <div class="sp-browser-url">From Figma to Working Application</div>
+                  <img src="../../assets/images/projects/schoolpass/dev-workflow.png" alt="SchoolPass workspace in Antigravity IDE showing project structure, evaluation dataset, and AI-assisted deployment readiness check">
                 </div>
-                <img src="../../assets/images/projects/schoolpass/dev-workflow.png" alt="SchoolPass workspace in Antigravity IDE showing project structure, evaluation dataset, and AI-assisted deployment readiness check">
-              </div>
+              </button>
             </div>
           </div>
 
@@ -994,7 +996,46 @@
     </div>
   </footer>
 
+  <dialog id="sp-lightbox" class="sp-lightbox" aria-label="Enlarged development workflow screenshot">
+    <div class="sp-lightbox-card">
+      <div class="sp-lightbox-header">
+        <span class="sp-lightbox-title">From Figma to Working Application</span>
+        <button type="button" class="sp-lightbox-close" id="sp-lightbox-close" aria-label="Close enlarged screenshot">&times;</button>
+      </div>
+      <img src="../../assets/images/projects/schoolpass/dev-workflow.png" alt="SchoolPass workspace in Antigravity IDE showing project structure, evaluation dataset, and AI-assisted deployment readiness check" class="sp-lightbox-img">
+    </div>
+  </dialog>
+
   <script src="../../js/main.js"></script>
+  <script>
+    (() => {
+      const trigger = document.getElementById('sp-dev-zoom-btn');
+      const dialog = document.getElementById('sp-lightbox');
+      const closeBtn = document.getElementById('sp-lightbox-close');
+      if (!trigger || !dialog || !closeBtn) return;
+
+      trigger.addEventListener('click', () => {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      });
+
+      const closeDialog = () => {
+        if (typeof dialog.close === 'function' && dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      };
+
+      closeBtn.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) closeDialog();
+      });
+    })();
+  </script>
 </body>
 
 </html>

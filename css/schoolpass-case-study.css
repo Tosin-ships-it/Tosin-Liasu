@@ -1288,8 +1288,8 @@
 .sp-decisions-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
 }
 
 @media (min-width: 600px) {
@@ -1301,14 +1301,14 @@
 @media (min-width: 768px) {
   .sp-decisions-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
+    gap: var(--space-sm);
   }
 }
 
 .sp-decision-card {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  padding: clamp(1rem, 1.8vw, 1.25rem);
   background-color: #FFFFFF;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
@@ -1325,14 +1325,14 @@
 .sp-decision-top {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-sm);
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-2xs);
 }
 
 .sp-decision-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
   background-color: var(--accent-subtle);
   border: 1px solid var(--accent-border);
   color: var(--accent-primary);
@@ -1356,13 +1356,13 @@
 
 .sp-decision-pill {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: var(--fw-medium);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent-primary);
   background-color: var(--accent-subtle);
-  padding: 0.2rem 0.55rem;
+  padding: 0.15rem 0.48rem;
   border-radius: var(--radius-full);
 }
 
@@ -1385,8 +1385,9 @@
 }
 
 .sp-decision-title {
-  font-size: 1.15rem;
-  margin-bottom: var(--space-xs);
+  font-size: 1rem;
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
 }
 
 .sp-decision-card--wide .sp-decision-title {
@@ -1394,16 +1395,16 @@
 }
 
 .sp-decision-body {
-  font-size: 0.9125rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.5;
   margin-bottom: 0;
   flex: 1;
 }
 
 .sp-decision-footer {
-  margin-top: var(--space-md);
-  padding-top: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xs);
   border-top: 1px dashed var(--border-light);
 }
 
@@ -1450,6 +1451,102 @@
 
 .sp-dev-visual {
   margin-top: var(--space-lg);
+}
+
+.sp-dev-zoom-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.sp-dev-zoom-btn .sp-image-window {
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  transform-origin: center center;
+}
+
+.sp-dev-zoom-btn:hover .sp-image-window,
+.sp-dev-zoom-btn:focus-visible .sp-image-window {
+  transform: scale(1.05);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Lightbox Modal */
+.sp-lightbox {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  max-width: min(1120px, 94vw);
+  max-height: 92vh;
+  overflow: visible;
+}
+
+.sp-lightbox::backdrop {
+  background: rgba(18, 22, 25, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.sp-lightbox-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(18, 22, 25, 0.35);
+}
+
+.sp-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.75rem 1rem;
+  background-color: #F6F5FB;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sp-lightbox-title {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sp-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sp-lightbox-close:hover {
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--accent-primary);
+}
+
+.sp-lightbox-img {
+  display: block;
+  max-width: 92vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .sp-dev-timeline {
