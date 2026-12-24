@@ -5,8 +5,8 @@
 
 @import url('tokens.css');
 
-/* Google Fonts Import: Outfit, Inter, JetBrains Mono */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap');
+/* Google Fonts Import: Outfit, Inter, JetBrains Mono, Fredoka (playful accent) */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap');
 
 /* ===================================================================
    1. CSS RESET & BASE STYLES
@@ -1402,6 +1402,109 @@ section[id],
   background-color: #FEF2F2;
   color: #991B1B;
   border: 1px solid #FCA5A5;
+}
+
+/* --- Subtle Little Blocks Easter Egg --- */
+.section-easter-egg {
+  background: linear-gradient(180deg, var(--bg-subtle) 0%, #F7F5FF 100%);
+  border-top: 1px solid var(--border-subtle-purple);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.easter-egg-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.easter-egg-heading {
+  font-family: 'Fredoka', var(--font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: var(--fw-semibold);
+  color: var(--accent-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+
+.easter-egg-sub {
+  font-family: 'Fredoka', var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+@keyframes easter-cube-nudge {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(6deg);
+  }
+}
+
+.easter-egg-orbit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+}
+
+.easter-egg-ring-text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.easter-egg-ring-text text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: var(--accent-primary);
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+}
+
+.easter-egg-trigger {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--accent-border);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
+  box-shadow: 0 8px 24px -4px rgba(79, 70, 229, 0.22);
+  cursor: pointer;
+  transition: transform var(--transition-base), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.easter-egg-cube {
+  animation: easter-cube-nudge 3s ease-in-out infinite;
+  transition: transform var(--transition-base);
+}
+
+.easter-egg-trigger:hover,
+.easter-egg-trigger:focus-visible {
+  border-color: var(--accent-primary);
+  background: var(--accent-subtle);
+  box-shadow: 0 12px 28px -4px rgba(79, 70, 229, 0.32);
+  transform: scale(1.04);
+}
+
+.easter-egg-trigger:hover .easter-egg-cube {
+  transform: rotate(-10deg) scale(1.08);
 }
 
 /* --- Footer --- */

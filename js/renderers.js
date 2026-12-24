@@ -17,9 +17,10 @@ export function renderProjectCard(project) {
     ? `<a href="${project.links.behance}" class="btn ${isForce ? 'btn-primary' : 'btn-secondary'} text-small" target="_blank" rel="noopener">${isForce ? 'View on Behance' : 'Behance'}</a>` 
     : '';
 
+  const primaryLabel = project.primaryActionLabel || 'View Case Study';
   const caseStudyHTML = isForce
     ? ''
-    : `<a href="${project.links.caseStudy}" class="btn btn-primary text-small">View Case Study</a>`;
+    : `<a href="${project.links.caseStudy}" class="btn btn-primary text-small">${primaryLabel}</a>`;
 
   const actionsHTML = isForce
     ? `${behanceLinkHTML}${caseStudyHTML}${liveLinkHTML}`
