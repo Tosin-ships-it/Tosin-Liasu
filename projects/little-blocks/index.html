@@ -80,8 +80,9 @@
             <h2 class="lb-hud-title" id="lb-hud-title"></h2>
           </div>
           <div class="lb-hud-header-right">
+            <span class="lb-hud-progress" id="lb-hud-progress"></span>
             <div class="lb-hud-stars" id="lb-hud-stars" aria-label="Stars earned"></div>
-            <button type="button" class="lb-hud-collapse" id="lb-hud-collapse" aria-expanded="true" aria-label="Toggle challenge details">Hide</button>
+            <button type="button" class="lb-hud-collapse" id="lb-hud-collapse" aria-expanded="true" aria-controls="lb-hud-body" aria-label="Hide challenge details">Hide</button>
           </div>
         </div>
 
@@ -116,7 +117,12 @@
       </div>
 
       <div class="lb-toolbar" role="toolbar" aria-label="Building tools">
-        <div class="lb-toolbar-row lb-toolbar-row--shapes">
+        <div class="lb-drawer" id="lb-mobile-drawer" role="region" aria-label="Shapes and colours">
+          <div class="lb-drawer-header">
+            <span class="lb-drawer-title">Shapes &amp; Colours</span>
+            <button type="button" id="lb-drawer-done" class="lb-drawer-done">Done</button>
+          </div>
+          <div class="lb-toolbar-row lb-toolbar-row--shapes">
           <button type="button" id="lb-tool-block" class="lb-tool-btn is-active" aria-pressed="true" title="Active block">
             <span class="lb-swatch" id="lb-active-swatch" aria-hidden="true"></span>
             <span id="lb-active-shape-label">Cube</span>
@@ -137,9 +143,18 @@
           <div class="lb-prism-lengths" id="lb-window-sizes" role="group" aria-label="Window size" hidden></div>
           <div class="lb-prism-lengths" id="lb-arch-sizes" role="group" aria-label="Arch size" hidden></div>
           <div class="lb-prism-lengths" id="lb-wedge-sizes" role="group" aria-label="Wedge size" hidden></div>
+          </div>
+          <div class="lb-drawer-extras" id="lb-drawer-extras"></div>
         </div>
 
-        <div class="lb-toolbar-row lb-toolbar-row--tools">
+        <div class="lb-toolbar-row lb-toolbar-row--tools" id="lb-toolbar-tools">
+          <button type="button" id="lb-mobile-drawer-btn" class="lb-tool-btn lb-mobile-drawer-btn is-active" aria-expanded="false" aria-controls="lb-mobile-drawer" aria-label="Choose shape and colour: Cube">
+            <span class="lb-swatch" id="lb-mobile-swatch" aria-hidden="true"></span>
+            <span id="lb-mobile-shape-label">Cube</span>
+            <svg class="lb-drawer-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
           <button type="button" id="lb-btn-rotate" class="lb-tool-btn lb-tool-btn--icon" aria-label="Rotate block 90 degrees" title="Rotate 90°" aria-pressed="false">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12a9 9 0 1 1-3-6.7"></path>
@@ -154,7 +169,7 @@
 
           <span class="lb-toolbar-divider" aria-hidden="true"></span>
 
-          <button type="button" id="lb-tool-remove" class="lb-tool-btn" aria-pressed="false">
+          <button type="button" id="lb-tool-remove" class="lb-tool-btn" aria-pressed="false" aria-label="Remove block" title="Remove">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="3 6 5 6 21 6"></polyline>
               <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>

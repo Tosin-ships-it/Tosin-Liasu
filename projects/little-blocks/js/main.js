@@ -15,6 +15,13 @@ function initLittleBlocks() {
   const blockToolBtn = document.getElementById('lb-tool-block');
   const activeSwatchEl = document.getElementById('lb-active-swatch');
   const activeShapeLabelEl = document.getElementById('lb-active-shape-label');
+  const mobileDrawerEl = document.getElementById('lb-mobile-drawer');
+  const mobileDrawerBtn = document.getElementById('lb-mobile-drawer-btn');
+  const mobileDrawerDoneBtn = document.getElementById('lb-drawer-done');
+  const mobileSwatchEl = document.getElementById('lb-mobile-swatch');
+  const mobileShapeLabelEl = document.getElementById('lb-mobile-shape-label');
+  const drawerExtrasEl = document.getElementById('lb-drawer-extras');
+  const toolbarToolsEl = document.getElementById('lb-toolbar-tools');
   const shapeTabsEl = document.getElementById('lb-shape-tabs');
   const shapesEl = document.getElementById('lb-shapes');
   const prismLengthsEl = document.getElementById('lb-prism-lengths');
@@ -60,8 +67,11 @@ function initLittleBlocks() {
 
   const hudEl = document.getElementById('lb-challenge-hud');
   const hudTitleEl = document.getElementById('lb-hud-title');
+  const hudProgressEl = document.getElementById('lb-hud-progress');
   const hudStarsEl = document.getElementById('lb-hud-stars');
   const hudCollapseBtn = document.getElementById('lb-hud-collapse');
+  const mobileQuery = window.matchMedia('(max-width: 639px)');
+  let lastAnnouncedCompleteId = null;
   const hudBodyEl = document.getElementById('lb-hud-body');
   const hudObjectivesEl = document.getElementById('lb-hud-objectives');
   const hudArtEl = document.getElementById('lb-hud-art');
@@ -126,22 +136,48 @@ function initLittleBlocks() {
     });
   }
 
+  function setHudExpanded(expanded, restoreFocus = false) {
+    if (!hudEl || !hudBodyEl || !hudCollapseBtn) return;
+    hudBodyEl.hidden = !expanded;
+    hudEl.classList.toggle('is-expanded', expanded);
+    hudCollapseBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    hudCollapseBtn.setAttribute('aria-label', expanded ? 'Hide challenge details' : 'Show challenge details');
+    hudCollapseBtn.textContent = expanded ? 'Hide' : (mobileQuery.matches ? 'Details' : 'Show');
+    if (expanded && mobileQuery.matches && mobileDrawerEl && mobileDrawerEl.classList.contains('is-open')) {
+      toggleMobileDrawer(false, false);
+    }
+    if (!expanded && restoreFocus) {
+      hudCollapseBtn.focus();
+    }
+  }
+
   function updateChallengeProgress() {
     const active = challenges.getActiveChallenge();
     if (!active || !hudEl) {
-      if (hudEl) hudEl.hidden = true;
+      if (hudEl) {
+        hudEl.hidden = true;
+        hudEl.classList.remove('is-complete', 'is-expanded');
+      }
       if (challengesBtnLabel) challengesBtnLabel.textContent = 'Challenges';
       if (challengesBtn) challengesBtn.classList.remove('is-active');
+      lastAnnouncedCompleteId = null;
       return;
     }
 
     const evaluation = challenges.evaluateActive(blocks.getBuildStats());
     if (!evaluation) return;
 
+    const isComplete = evaluation.stars === evaluation.maxStars;
     hudEl.hidden = false;
+    hudEl.classList.toggle('is-complete', isComplete);
     if (challengesBtnLabel) challengesBtnLabel.textContent = `${evaluation.stars}/${evaluation.maxStars} ★`;
     if (challengesBtn) challengesBtn.classList.add('is-active');
     if (hudTitleEl) hudTitleEl.textContent = evaluation.challenge.title;
+    if (hudProgressEl) {
+      hudProgressEl.textContent = isComplete
+        ? `${evaluation.stars}/${evaluation.maxStars} ★ · Done`
+        : `${evaluation.stars}/${evaluation.maxStars} ★`;
+    }
     if (hudStarsEl) {
       hudStarsEl.innerHTML = renderStarIcons(evaluation.stars, evaluation.maxStars);
       hudStarsEl.setAttribute('aria-label', `${evaluation.stars} of ${evaluation.maxStars} stars earned`);
@@ -191,8 +227,16 @@ function initLittleBlocks() {
       });
     }
 
+    let newlyCompleted = false;
+    if (isComplete && lastAnnouncedCompleteId !== evaluation.challenge.id) {
+      lastAnnouncedCompleteId = evaluation.challenge.id;
+      announce(`Challenge complete! ${evaluation.challenge.title}, ${evaluation.stars} of ${evaluation.maxStars} stars earned.`);
+      newlyCompleted = true;
+    } else if (!isComplete && lastAnnouncedCompleteId === evaluation.challenge.id) {
+      lastAnnouncedCompleteId = null;
+    }
+
     if (hudCompleteEl) {
-      const isComplete = evaluation.stars === evaluation.maxStars;
       hudCompleteEl.hidden = !isComplete;
       const completeTextEl = hudCompleteEl.querySelector('.lb-hud-complete-text');
       if (completeTextEl) {
@@ -210,6 +254,7 @@ function initLittleBlocks() {
         }
       }
     }
+    return newlyCompleted;
   }
 
   function togglePicker(forceState) {
@@ -236,11 +281,8 @@ function initLittleBlocks() {
 
     if (hudArtEl) hudArtEl.innerHTML = started.inspirationHtml || started.inspirationSvg || '';
     if (hudInspirationEl) hudInspirationEl.open = false;
-    if (hudBodyEl) hudBodyEl.hidden = false;
-    if (hudCollapseBtn) {
-      hudCollapseBtn.setAttribute('aria-expanded', 'true');
-      hudCollapseBtn.textContent = 'Hide';
-    }
+    lastAnnouncedCompleteId = null;
+    setHudExpanded(!mobileQuery.matches, false);
 
     togglePicker(false);
     updateChallengeProgress();
@@ -288,11 +330,7 @@ function initLittleBlocks() {
   }
   if (hudCollapseBtn && hudBodyEl) {
     hudCollapseBtn.addEventListener('click', () => {
-      const nextHidden = !hudBodyEl.hidden;
-      hudBodyEl.hidden = nextHidden;
-      hudCollapseBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
-      hudCollapseBtn.setAttribute('aria-label', nextHidden ? 'Show challenge details' : 'Hide challenge details');
-      hudCollapseBtn.textContent = nextHidden ? 'Show' : 'Hide';
+      setHudExpanded(hudBodyEl.hidden, false);
     });
   }
 
@@ -311,7 +349,7 @@ function initLittleBlocks() {
     const count = blocks.getBlockCount();
     if (blockCountEl) blockCountEl.textContent = String(count);
     if (blockLabelEl) blockLabelEl.textContent = count === 1 ? 'block' : 'blocks';
-    updateChallengeProgress();
+    return updateChallengeProgress();
   }
 
   function updateHistoryControls() {
@@ -464,6 +502,12 @@ function initLittleBlocks() {
     }
     if (blockToolBtn && shapeMeta) {
       blockToolBtn.setAttribute('aria-label', `Place block tool: ${shapeMeta.label}`);
+    }
+    if (mobileShapeLabelEl && shapeMeta) {
+      mobileShapeLabelEl.textContent = shapeMeta.label;
+    }
+    if (mobileDrawerBtn && shapeMeta) {
+      mobileDrawerBtn.setAttribute('aria-label', `Choose shape and colour: ${shapeMeta.label}`);
     }
     shapeButtons.forEach((btn, id) => {
       const selected = id === shapeId;
@@ -680,6 +724,9 @@ function initLittleBlocks() {
     if (activeSwatchEl && entry) {
       activeSwatchEl.style.backgroundColor = entry.color;
     }
+    if (mobileSwatchEl && entry) {
+      mobileSwatchEl.style.backgroundColor = entry.color;
+    }
     colorButtons.forEach((btn, id) => {
       const selected = id === colorId;
       btn.classList.toggle('is-selected', selected);
@@ -725,6 +772,9 @@ function initLittleBlocks() {
       btn.classList.toggle('is-active', isActive);
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
+    if (mobileDrawerBtn) {
+      mobileDrawerBtn.classList.toggle('is-active', tool === 'block');
+    }
 
     clearStagedPlacement();
     blocks.clearRemoveHover();
@@ -924,11 +974,13 @@ function initLittleBlocks() {
           rotation: target.rotation,
           length: target.length,
         })) {
-          updateCounter();
+          const completedChallenge = updateCounter();
           updateHistoryControls();
           updateKeyboardPreview();
-          const count = blocks.getBlockCount();
-          announce(`Placed ${target.shapeId} at ${target.gx}, ${target.gy}, ${target.gz}. ${count} ${count === 1 ? 'block' : 'blocks'} total.`);
+          if (!completedChallenge) {
+            const count = blocks.getBlockCount();
+            announce(`Placed ${target.shapeId} at ${target.gx}, ${target.gy}, ${target.gz}. ${count} ${count === 1 ? 'block' : 'blocks'} total.`);
+          }
         } else {
           announce('Cannot place block here.');
         }
@@ -953,7 +1005,75 @@ function initLittleBlocks() {
     }
   });
 
+  function syncMobileDrawerLayout() {
+    if (!drawerExtrasEl || !toolbarToolsEl || !paletteEl || !orbitToolBtn || !clearBtn) return;
+    if (mobileQuery.matches) {
+      if (!drawerExtrasEl.contains(paletteEl)) drawerExtrasEl.appendChild(paletteEl);
+      if (!drawerExtrasEl.contains(orbitToolBtn)) drawerExtrasEl.appendChild(orbitToolBtn);
+      if (!drawerExtrasEl.contains(clearBtn)) drawerExtrasEl.appendChild(clearBtn);
+      if (hudCollapseBtn && hudBodyEl && hudBodyEl.hidden) {
+        hudCollapseBtn.textContent = 'Details';
+      }
+    } else {
+      if (mobileDrawerEl && mobileDrawerEl.classList.contains('is-open')) {
+        toggleMobileDrawer(false, false);
+      }
+      if (hudCollapseBtn && hudBodyEl && hudBodyEl.hidden) {
+        hudCollapseBtn.textContent = 'Show';
+      }
+      if (!toolbarToolsEl.contains(paletteEl)) toolbarToolsEl.insertBefore(paletteEl, removeToolBtn);
+      if (!toolbarToolsEl.contains(orbitToolBtn)) toolbarToolsEl.insertBefore(orbitToolBtn, undoBtn);
+      if (!toolbarToolsEl.contains(clearBtn)) toolbarToolsEl.insertBefore(clearBtn, hintEl);
+    }
+  }
+
+  function toggleMobileDrawer(forceState, restoreFocus = true) {
+    if (!mobileDrawerEl || !mobileDrawerBtn) return;
+    const isOpen = mobileDrawerEl.classList.contains('is-open');
+    const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+    mobileDrawerEl.classList.toggle('is-open', nextOpen);
+    mobileDrawerBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    if (nextOpen) {
+      if (mobileQuery.matches && hudEl && !hudEl.hidden && hudBodyEl && !hudBodyEl.hidden) {
+        setHudExpanded(false, false);
+      }
+      if (mobileDrawerDoneBtn) mobileDrawerDoneBtn.focus();
+    } else if (restoreFocus && mobileDrawerEl.contains(document.activeElement)) {
+      mobileDrawerBtn.focus();
+    }
+  }
+
+  if (mobileDrawerBtn) {
+    mobileDrawerBtn.addEventListener('click', () => toggleMobileDrawer());
+  }
+  if (mobileDrawerDoneBtn) {
+    mobileDrawerDoneBtn.addEventListener('click', () => toggleMobileDrawer(false, true));
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!mobileDrawerEl || !mobileDrawerEl.classList.contains('is-open')) return;
+    if (mobileDrawerEl.contains(event.target)) return;
+    if (mobileDrawerBtn && mobileDrawerBtn.contains(event.target)) return;
+    toggleMobileDrawer(false, false);
+  });
+
+  if (typeof mobileQuery.addEventListener === 'function') {
+    mobileQuery.addEventListener('change', syncMobileDrawerLayout);
+  }
+  window.addEventListener('resize', syncMobileDrawerLayout);
+  syncMobileDrawerLayout();
+
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileDrawerEl && mobileDrawerEl.classList.contains('is-open')) {
+      event.preventDefault();
+      toggleMobileDrawer(false, true);
+      return;
+    }
+    if (event.key === 'Escape' && mobileQuery.matches && hudEl && !hudEl.hidden && hudBodyEl && !hudBodyEl.hidden) {
+      event.preventDefault();
+      setHudExpanded(false, true);
+      return;
+    }
     const tag = event.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
