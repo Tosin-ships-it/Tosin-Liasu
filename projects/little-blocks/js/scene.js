@@ -26,9 +26,10 @@ export function createSceneContext(stage, canvas) {
   camera.position.set(6, 5.5, 7);
 
   // OrbitControls for mouse & touch rotation and zoom
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(0, 0.4, 0);
-  controls.enableDamping = true;
+  controls.enableDamping = !prefersReducedMotion;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
   controls.minDistance = 4;

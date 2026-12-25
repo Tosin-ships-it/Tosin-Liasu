@@ -28,12 +28,22 @@
 
   <main class="lb-main">
     <div class="lb-stage" id="lb-stage">
-      <canvas id="lb-canvas" class="lb-canvas" aria-label="Little Blocks 3D building platform"></canvas>
+      <canvas id="lb-canvas" class="lb-canvas" tabindex="0" role="application" aria-label="Little Blocks 3D building platform" aria-describedby="lb-kb-help"></canvas>
+      <p id="lb-kb-help" class="lb-sr-only">
+        Use Arrow keys to move the grid cursor across the 10 by 10 platform, Enter or Space to place or remove a block, R to rotate 90 degrees, and Control Z to undo.
+      </p>
+      <div id="lb-sr-status" class="lb-sr-only" aria-live="polite" aria-atomic="true"></div>
+
       <div id="lb-fallback" class="lb-fallback" hidden>
-        <p>WebGL is required to view the 3D scene in Little Blocks.</p>
+        <div class="lb-fallback-card">
+          <h2>3D view unavailable</h2>
+          <p>Little Blocks uses WebGL to render the interactive 3D building platform, and your browser or device could not start a WebGL context.</p>
+          <p>Try enabling hardware acceleration in your browser settings or opening this page in an updated version of Chrome, Edge, Firefox, or Safari.</p>
+          <a href="../../index.html" class="lb-fallback-link">Return to Portfolio</a>
+        </div>
       </div>
 
-      <div class="lb-counter" id="lb-counter" aria-live="polite">
+      <div class="lb-counter" id="lb-counter">
         <span class="lb-counter-dot" aria-hidden="true"></span>
         <span id="lb-block-count">1</span>
         <span id="lb-block-label">block</span>
@@ -112,10 +122,10 @@
             <span id="lb-active-shape-label">Cube</span>
           </button>
 
-          <div class="lb-shape-tabs" id="lb-shape-tabs" role="tablist" aria-label="Shape categories">
-            <button type="button" class="lb-cat-tab is-active" role="tab" data-category="basic" aria-selected="true">Basic</button>
-            <button type="button" class="lb-cat-tab" role="tab" data-category="geometric" aria-selected="false">Geometric</button>
-            <button type="button" class="lb-cat-tab" role="tab" data-category="special" aria-selected="false">Special</button>
+          <div class="lb-shape-tabs" id="lb-shape-tabs" role="group" aria-label="Shape categories">
+            <button type="button" class="lb-cat-tab is-active" data-category="basic" aria-pressed="true">Basic</button>
+            <button type="button" class="lb-cat-tab" data-category="geometric" aria-pressed="false">Geometric</button>
+            <button type="button" class="lb-cat-tab" data-category="special" aria-pressed="false">Special</button>
           </div>
 
           <div class="lb-shapes" id="lb-shapes" role="group" aria-label="Block shapes"></div>

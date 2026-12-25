@@ -37,6 +37,15 @@ function initLittleBlocks() {
   const blockCountEl = document.getElementById('lb-block-count');
   const blockLabelEl = document.getElementById('lb-block-label');
   const toastEl = document.getElementById('lb-toast');
+  const srStatusEl = document.getElementById('lb-sr-status');
+
+  function announce(message) {
+    if (!srStatusEl || !message) return;
+    srStatusEl.textContent = '';
+    requestAnimationFrame(() => {
+      srStatusEl.textContent = message;
+    });
+  }
 
   const confirmBar = document.getElementById('lb-confirm-bar');
   const confirmPlaceBtn = document.getElementById('lb-confirm-place');
@@ -145,14 +154,26 @@ function initLittleBlocks() {
         li.className = `lb-obj-item${obj.completed ? ' is-done' : ''}`;
 
         if (obj.type === 'auto') {
-          li.innerHTML = `<span class="lb-obj-badge" aria-hidden="true">&#10003;</span><span>${obj.label}</span>`;
+          const srStatus = document.createElement('span');
+          srStatus.className = 'lb-sr-only';
+          srStatus.textContent = obj.completed ? 'Completed: ' : 'Not completed: ';
+          const badge = document.createElement('span');
+          badge.className = 'lb-obj-badge';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.innerHTML = '&#10003;';
+          const text = document.createElement('span');
+          text.textContent = obj.label;
+          li.appendChild(srStatus);
+          li.appendChild(badge);
+          li.appendChild(text);
         } else {
+          const labelEl = document.createElement('label');
+          labelEl.className = 'lb-obj-label';
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.className = 'lb-obj-check';
           cb.checked = obj.completed;
           cb.dataset.objectiveId = obj.id;
-          cb.setAttribute('aria-label', obj.label);
           cb.addEventListener('change', () => {
             challenges.setManualObjective(evaluation.challenge.id, obj.id, cb.checked);
             updateChallengeProgress();
@@ -161,8 +182,9 @@ function initLittleBlocks() {
 
           const text = document.createElement('span');
           text.textContent = obj.label;
-          li.appendChild(cb);
-          li.appendChild(text);
+          labelEl.appendChild(cb);
+          labelEl.appendChild(text);
+          li.appendChild(labelEl);
         }
 
         hudObjectivesEl.appendChild(li);
@@ -195,7 +217,12 @@ function initLittleBlocks() {
     const nextOpen = typeof forceState === 'boolean' ? forceState : pickerEl.hidden;
     pickerEl.hidden = !nextOpen;
     challengesBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-    if (nextOpen) renderPickerList();
+    if (nextOpen) {
+      renderPickerList();
+      if (pickerCloseBtn) pickerCloseBtn.focus();
+    } else if (pickerEl.contains(document.activeElement)) {
+      challengesBtn.focus();
+    }
   }
 
   function startOrReplayChallenge(challengeId) {
@@ -218,6 +245,7 @@ function initLittleBlocks() {
     togglePicker(false);
     updateChallengeProgress();
     renderPickerList();
+    announce(`Started challenge: ${started.title}.`);
   }
 
   function switchToFreeBuild() {
@@ -225,6 +253,7 @@ function initLittleBlocks() {
     togglePicker(false);
     updateChallengeProgress();
     renderPickerList();
+    announce('Switched to Free Build mode.');
   }
 
   if (challengesBtn) challengesBtn.addEventListener('click', () => togglePicker());
@@ -262,6 +291,7 @@ function initLittleBlocks() {
       const nextHidden = !hudBodyEl.hidden;
       hudBodyEl.hidden = nextHidden;
       hudCollapseBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+      hudCollapseBtn.setAttribute('aria-label', nextHidden ? 'Show challenge details' : 'Hide challenge details');
       hudCollapseBtn.textContent = nextHidden ? 'Show' : 'Hide';
     });
   }
@@ -340,6 +370,7 @@ function initLittleBlocks() {
     if (blocks.undo()) {
       updateCounter();
       updateHistoryControls();
+      announce(`Undid last action. ${blocks.getBlockCount()} ${blocks.getBlockCount() === 1 ? 'block' : 'blocks'}.`);
       if (hasPointer) {
         if (activeTool === 'block') blocks.updateGhost(pointerNdc, camera, true);
         else if (activeTool === 'remove') blocks.updateRemoveHover(pointerNdc, camera, true);
@@ -353,6 +384,7 @@ function initLittleBlocks() {
     if (blocks.redo()) {
       updateCounter();
       updateHistoryControls();
+      announce(`Redid action. ${blocks.getBlockCount()} ${blocks.getBlockCount() === 1 ? 'block' : 'blocks'}.`);
       if (hasPointer) {
         if (activeTool === 'block') blocks.updateGhost(pointerNdc, camera, true);
         else if (activeTool === 'remove') blocks.updateRemoveHover(pointerNdc, camera, true);
@@ -365,6 +397,7 @@ function initLittleBlocks() {
     if (blocks.clearAll()) {
       updateCounter();
       updateHistoryControls();
+      announce('Platform cleared. 0 blocks.');
       if (hasPointer && activeTool === 'block') {
         blocks.updateGhost(pointerNdc, camera, true);
       }
@@ -408,7 +441,7 @@ function initLittleBlocks() {
     catTabButtons.forEach((tab) => {
       const isActive = tab.dataset.category === category;
       tab.classList.toggle('is-active', isActive);
-      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     const visibleIds = SHAPE_CATEGORIES[category];
     shapeButtons.forEach((btn, id) => {
@@ -428,6 +461,9 @@ function initLittleBlocks() {
     const shapeMeta = BLOCK_SHAPES.find((s) => s.id === shapeId);
     if (activeShapeLabelEl && shapeMeta) {
       activeShapeLabelEl.textContent = shapeMeta.label;
+    }
+    if (blockToolBtn && shapeMeta) {
+      blockToolBtn.setAttribute('aria-label', `Place block tool: ${shapeMeta.label}`);
     }
     shapeButtons.forEach((btn, id) => {
       const selected = id === shapeId;
@@ -622,10 +658,13 @@ function initLittleBlocks() {
     if (rotateBtn) rotateBtn.setAttribute('aria-pressed', isRotated ? 'true' : 'false');
     if (rotateLabelEl) rotateLabelEl.textContent = `${rot * 90}°`;
     clearStagedPlacement();
+    announce(`Rotated to ${rot * 90} degrees.`);
     if (activeTool !== 'block') {
       setActiveTool('block');
     } else if (hasPointer) {
       blocks.updateGhost(pointerNdc, camera, true);
+    } else if (document.activeElement === canvas) {
+      updateKeyboardPreview();
     }
   }
 
@@ -829,6 +868,106 @@ function initLittleBlocks() {
       blocks.hideGhost();
     }
     blocks.clearRemoveHover();
+  });
+
+  // Keyboard grid cursor & shortcuts for non-mouse building
+  const kbCursor = { gx: 0, gz: 0 };
+
+  function updateKeyboardPreview() {
+    if (activeTool === 'block') {
+      blocks.clearRemoveHover();
+      const target = blocks.getKeyboardPlacement(kbCursor.gx, kbCursor.gz);
+      blocks.setGhostPlacement(target);
+    } else if (activeTool === 'remove') {
+      blocks.hideGhost();
+      const topMesh = blocks.getTopBlockInColumn(kbCursor.gx, kbCursor.gz);
+      blocks.highlightRemoveMesh(topMesh);
+    } else {
+      blocks.hideGhost();
+      blocks.clearRemoveHover();
+    }
+  }
+
+  canvas.addEventListener('focus', updateKeyboardPreview);
+  canvas.addEventListener('blur', () => {
+    if (!stagedTarget) blocks.hideGhost();
+    blocks.clearRemoveHover();
+  });
+
+  canvas.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      kbCursor.gx = Math.max(-5, kbCursor.gx - 1);
+      updateKeyboardPreview();
+      announce(`Grid column ${kbCursor.gx}, row ${kbCursor.gz}`);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      kbCursor.gx = Math.min(4, kbCursor.gx + 1);
+      updateKeyboardPreview();
+      announce(`Grid column ${kbCursor.gx}, row ${kbCursor.gz}`);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      kbCursor.gz = Math.max(-5, kbCursor.gz - 1);
+      updateKeyboardPreview();
+      announce(`Grid column ${kbCursor.gx}, row ${kbCursor.gz}`);
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      kbCursor.gz = Math.min(4, kbCursor.gz + 1);
+      updateKeyboardPreview();
+      announce(`Grid column ${kbCursor.gx}, row ${kbCursor.gz}`);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      if (activeTool === 'block') {
+        const target = blocks.getKeyboardPlacement(kbCursor.gx, kbCursor.gz);
+        if (target && blocks.placeBlock(target.gx, target.gy, target.gz, {
+          shapeId: target.shapeId,
+          rotation: target.rotation,
+          length: target.length,
+        })) {
+          updateCounter();
+          updateHistoryControls();
+          updateKeyboardPreview();
+          const count = blocks.getBlockCount();
+          announce(`Placed ${target.shapeId} at ${target.gx}, ${target.gy}, ${target.gz}. ${count} ${count === 1 ? 'block' : 'blocks'} total.`);
+        } else {
+          announce('Cannot place block here.');
+        }
+      } else if (activeTool === 'remove') {
+        const topMesh = blocks.getTopBlockInColumn(kbCursor.gx, kbCursor.gz);
+        if (!topMesh) {
+          announce('No block to remove at this grid position.');
+          return;
+        }
+        const result = blocks.removeBlock(topMesh);
+        if (result.removed) {
+          updateCounter();
+          updateHistoryControls();
+          updateKeyboardPreview();
+          const count = blocks.getBlockCount();
+          announce(`Removed block. ${count} ${count === 1 ? 'block' : 'blocks'} remaining.`);
+        } else if (result.reason === 'supported') {
+          showToast('Remove top blocks first');
+          announce('Cannot remove supporting block. Remove top blocks first.');
+        }
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const tag = event.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
+      event.preventDefault();
+      if (event.shiftKey) handleRedo();
+      else handleUndo();
+    } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') {
+      event.preventDefault();
+      handleRedo();
+    } else if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === 'r') {
+      event.preventDefault();
+      handleRotate();
+    }
   });
 
   // Responsive canvas sizing

@@ -649,12 +649,63 @@ export function createBlockManager(scene, platformMesh) {
     const hitMesh = getBlockAtPointer(ndc, camera);
     if (!hitMesh) return null;
 
+    return highlightRemoveMesh(hitMesh);
+  }
+
+  function highlightRemoveMesh(hitMesh) {
+    clearRemoveHover();
+    if (!hitMesh) return null;
     hitMesh.material = removeHoverMaterial;
     if (hitMesh.userData.edges) {
       hitMesh.userData.edges.material = removeEdgeMaterial;
     }
     hoveredRemoveMesh = hitMesh;
     return hitMesh;
+  }
+
+  function getTopBlockInColumn(gx, gz) {
+    let topRecord = null;
+    for (let gy = 0; gy < 40; gy++) {
+      const rec = occupied.get(keyFor(gx, gy, gz));
+      if (rec) topRecord = rec;
+    }
+    return topRecord ? topRecord.mesh : null;
+  }
+
+  function getKeyboardPlacement(hx, hz) {
+    const length = getActiveVariant(activeShapeId);
+    const { w: effW, h: effH, d: effD } = getEffectiveSize(activeShapeId, activeRotation, length);
+    const clampedHx = Math.max(MIN_GRID, Math.min(MAX_GRID - 1, hx));
+    const clampedHz = Math.max(MIN_GRID, Math.min(MAX_GRID - 1, hz));
+
+    const centeredGx = Math.max(MIN_GRID, Math.min(MAX_GRID - effW, clampedHx - Math.floor(effW / 2)));
+    const centeredGz = Math.max(MIN_GRID, Math.min(MAX_GRID - effD, clampedHz - Math.floor(effD / 2)));
+
+    // Find highest occupied cell across the entire footprint so larger shapes can span open gaps
+    let gy = 0;
+    for (let x = centeredGx; x < centeredGx + effW; x++) {
+      for (let z = centeredGz; z < centeredGz + effD; z++) {
+        for (let y = 0; y < 40; y++) {
+          const rec = occupied.get(keyFor(x, y, z));
+          if (rec) {
+            gy = Math.max(gy, rec.gy + rec.effH);
+          }
+        }
+      }
+    }
+
+    if (!isWithinBounds(centeredGx, gy, centeredGz, effW, effD)) return null;
+    if (hasOverlap(centeredGx, gy, centeredGz, effW, effH, effD, activeShapeId, activeRotation)) return null;
+    if (!hasSupport(centeredGx, gy, centeredGz, effW, effD)) return null;
+
+    return {
+      gx: centeredGx,
+      gy,
+      gz: centeredGz,
+      shapeId: activeShapeId,
+      rotation: activeRotation,
+      length,
+    };
   }
 
   function removeBlock(mesh, options = {}) {
@@ -1036,6 +1087,9 @@ export function createBlockManager(scene, platformMesh) {
     getRotation: () => activeRotation,
     getBlockAtPointer,
     updateRemoveHover,
+    highlightRemoveMesh,
+    getTopBlockInColumn,
+    getKeyboardPlacement,
     clearRemoveHover,
     getTargetPlacement,
     setGhostPlacement,
