@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Build Journal &amp; Ship Log | Tosin Liasu Portfolio</title>
-  <meta name="description" content="Detailed chronological build journal documenting the architecture, design system, and project milestones of Tosin Liasu's portfolio website.">
+  <meta name="description"
+    content="Detailed chronological build journal documenting the architecture, design system, and project milestones of Tosin Liasu's portfolio website.">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/shiplog.css">
 </head>
+
 <body class="slg-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Site Header & Navigation -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="brand-logo">Tosin Liasu</a>
 
-      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="primary-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -24,7 +30,7 @@
       </button>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-nav">
           <li><a href="index.html#work" class="nav-link">Work</a></li>
           <li><a href="index.html#about" class="nav-link">About</a></li>
           <li><a href="index.html#building" class="nav-link active">Ship Log</a></li>
@@ -34,12 +40,13 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Build Journal Hero -->
     <section class="slg-hero">
       <div class="container">
         <a href="index.html#building" class="slg-breadcrumb">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
@@ -51,7 +58,8 @@
             <span class="badge" style="margin-bottom: var(--space-sm);">Build Journal</span>
             <h1 class="slg-title">Personal Portfolio Website</h1>
             <p class="slg-subtitle">
-              A chronological engineering and design log documenting how this portfolio moved from a static token system to modular case studies, live project integrations, and AI-assisted workflows.
+              A chronological engineering and design log documenting how this portfolio moved from a static token system
+              to modular case studies, live project integrations, and AI-assisted workflows.
             </p>
           </div>
 
@@ -82,11 +90,16 @@
       <div class="container">
         <div class="slg-toolbar">
           <div class="slg-filter-group" role="group" aria-label="Filter build journal entries">
-            <button type="button" class="slg-filter-btn is-active" data-category="all" aria-pressed="true">All Stages</button>
-            <button type="button" class="slg-filter-btn" data-category="Case Studies" aria-pressed="false">Case Studies</button>
-            <button type="button" class="slg-filter-btn" data-category="Architecture" aria-pressed="false">Architecture</button>
-            <button type="button" class="slg-filter-btn" data-category="Portfolio Build" aria-pressed="false">Portfolio Build</button>
-            <button type="button" class="slg-filter-btn" data-category="Project Build" aria-pressed="false">Project Build</button>
+            <button type="button" class="slg-filter-btn is-active" data-category="all" aria-pressed="true">All
+              Stages</button>
+            <button type="button" class="slg-filter-btn" data-category="Case Studies" aria-pressed="false">Case
+              Studies</button>
+            <button type="button" class="slg-filter-btn" data-category="Architecture"
+              aria-pressed="false">Architecture</button>
+            <button type="button" class="slg-filter-btn" data-category="Portfolio Build" aria-pressed="false">Portfolio
+              Build</button>
+            <button type="button" class="slg-filter-btn" data-category="Project Build" aria-pressed="false">Project
+              Build</button>
           </div>
           <span class="slg-count" id="slg-visible-count">Showing 6 entries</span>
         </div>
@@ -103,7 +116,8 @@
         <span class="badge" style="margin-bottom: var(--space-xs);">Under the Hood</span>
         <h2 class="section-title" style="margin-bottom: var(--space-xs);">How the portfolio is structured</h2>
         <p class="text-muted" style="max-width: 64ch; margin-bottom: 0;">
-          Built without frameworks or build steps so every page, style token, and data module stays readable and easy to maintain.
+          Built without frameworks or build steps so every page, style token, and data module stays readable and easy to
+          maintain.
         </p>
 
         <div class="slg-arch-grid">
@@ -111,7 +125,8 @@
             <span class="slg-arch-kicker">Visual System</span>
             <h3>css/tokens.css &amp; main.css</h3>
             <p>
-              Centralizes Studio Indigo accents, the lavender-and-white section sequence, fluid clamp() typography, and 8pt spacing rules across all pages.
+              Centralizes Studio Indigo accents, the lavender-and-white section sequence, fluid clamp() typography, and
+              8pt spacing rules across all pages.
             </p>
           </article>
 
@@ -119,7 +134,8 @@
             <span class="slg-arch-kicker">Data &amp; Rendering</span>
             <h3>js/data/ &amp; renderers.js</h3>
             <p>
-              Keeps project metadata and build journal entries in structured ES Modules rendered into clean semantic cards without duplicating HTML.
+              Keeps project metadata and build journal entries in structured ES Modules rendered into clean semantic
+              cards without duplicating HTML.
             </p>
           </article>
 
@@ -127,7 +143,8 @@
             <span class="slg-arch-kicker">Dedicated Case Studies</span>
             <h3>/projects/schoolpass/ &amp; /spendlog/</h3>
             <p>
-              Standalone static routes tailored to each product's own visual identity, real application screenshots, and direct browser-refresh support.
+              Standalone static routes tailored to each product's own visual identity, real application screenshots, and
+              direct browser-refresh support.
             </p>
           </article>
         </div>
@@ -141,11 +158,18 @@
           <span class="slg-cta-pill">Open to Opportunities</span>
           <h2 class="slg-cta-title">Have a product in mind?</h2>
           <p class="slg-cta-text">
-            Whether you’re shaping a new idea, improving an existing experience, or looking for a designer who can work closely with product and development teams, I’d be happy to hear about it.
+            <span class="copy-desktop">Whether you’re shaping a new idea, improving an existing experience, or looking
+              for a designer who can work closely with product and development teams, I’d be happy to hear about
+              it.</span>
+            <span class="copy-mobile">Shaping a new idea, improving a product, or need a design partner? I’d be happy to
+              hear about it.</span>
           </p>
           <div class="slg-cta-actions">
-            <a href="index.html#work" class="btn slg-cta-btn-ghost">&larr; View Selected Work</a>
-            <a href="index.html#contact" class="btn slg-cta-btn-primary">Get in touch &rarr;</a>
+            <a href="index.html#contact" class="btn slg-cta-btn-primary">
+              <span class="slg-arrow--desktop">Get in touch</span>
+              <span class="slg-arrow--mobile">Get in Touch</span>
+            </a>
+            <a href="index.html#work" class="btn slg-cta-btn-ghost">View Selected Work</a>
           </div>
         </div>
       </div>
@@ -156,12 +180,15 @@
   <footer class="site-footer">
     <div class="container footer-content">
       <div>
-        <strong style="font-family: var(--font-heading); font-size: 1rem; display: block; margin-bottom: 4px;">Tosin Liasu</strong>
+        <strong style="font-family: var(--font-heading); font-size: 1rem; display: block; margin-bottom: 4px;">Tosin
+          Liasu</strong>
         <p class="text-small text-muted" style="margin-bottom: 0;">UI/UX Designer &amp; Product Builder</p>
       </div>
 
       <ul class="footer-socials">
-        <li><a href="https://www.linkedin.com/in/tosin-liasu-b92425113?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a
+            href="https://www.linkedin.com/in/tosin-liasu-b92425113?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+            target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/Tosin-ships-it" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://be.net/tl332" target="_blank" rel="noopener">Behance</a></li>
       </ul>
@@ -241,4 +268,5 @@
   </script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

@@ -12,13 +12,14 @@
 </head>
 
 <body class="sp-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Site Header & Navigation -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand-logo">Tosin Liasu</a>
 
-      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -28,7 +29,7 @@
       </button>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-nav">
           <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
           <li><a href="../../index.html#about" class="nav-link">About</a></li>
           <li><a href="../../index.html#building" class="nav-link">Ship Log</a></li>
@@ -38,7 +39,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- 01. HERO -->
     <section class="sp-hero" id="hero">
       <div class="container">
@@ -72,7 +73,10 @@
                   <line x1="10" y1="14" x2="21" y2="3"></line>
                 </svg>
               </a>
-              <a href="#designing-experience" class="btn btn-secondary">Explore Interface Design</a>
+              <a href="#designing-experience" class="btn btn-secondary">
+                <span class="sp-btn-label--desktop">Explore Interface Design</span>
+                <span class="sp-btn-label--mobile">Explore UI</span>
+              </a>
             </div>
           </div>
 
@@ -158,8 +162,14 @@
             <span class="sp-eyebrow sp-eyebrow--pill">02 / The Context</span>
             <h2 class="sp-section-heading">Why SchoolPass?</h2>
             <p class="sp-lead">
-              School operations often rely on disconnected channels, such as paper forms, messaging threads, separate
-              spreadsheets, and manual check-ins, leaving both parents and school staff working around information gaps.
+              <span class="sp-copy--desktop">
+                School operations often rely on disconnected channels, such as paper forms, messaging threads, separate
+                spreadsheets, and manual check-ins, leaving both parents and school staff working around information gaps.
+              </span>
+              <span class="sp-copy--mobile">
+                Disconnected paper forms, chats, and spreadsheets leave parents and school staff working around
+                information gaps.
+              </span>
             </p>
 
             <div class="sp-context-pillars" aria-label="Core problem areas">
@@ -187,15 +197,21 @@
                   <h3>The Parent Perspective</h3>
                 </div>
               </div>
-              <p>
-                For parents, staying informed about a child's day-to-day school life can feel fragmented. Important
-                updates arrive through scattered messages or printed notices, while checking attendance, confirming
-                arrival, or reviewing fee balances and past payments often requires contacting the school office
-                directly.
-              </p>
-              <p>
-                When parents simply want a clear answer to a routine question (term dates, pickup procedures, or fee
-                schedules), there is rarely a single trusted place to find it.
+              <div class="sp-copy--desktop">
+                <p>
+                  For parents, staying informed about a child's day-to-day school life can feel fragmented. Important
+                  updates arrive through scattered messages or printed notices, while checking attendance, confirming
+                  arrival, or reviewing fee balances and past payments often requires contacting the school office
+                  directly.
+                </p>
+                <p>
+                  When parents simply want a clear answer to a routine question (term dates, pickup procedures, or fee
+                  schedules), there is rarely a single trusted place to find it.
+                </p>
+              </div>
+              <p class="sp-copy--mobile">
+                Updates arrive across scattered chats and paper notices. Checking attendance, arrival, or fee balances
+                often means calling the school office instead of checking one trusted place.
               </p>
               <div class="sp-perspective-tags">
                 <span>Scattered updates</span>
@@ -219,14 +235,20 @@
                   <h3>The School Administration Perspective</h3>
                 </div>
               </div>
-              <p>
-                For school administrators, managing student intake, verifying who is authorized to pick up or view
-                records for a child, tracking daily attendance, and maintaining accurate fee records across multiple
-                tools creates avoidable manual overhead.
-              </p>
-              <p>
-                Without a structured connection between administrative records and what parents can see, staff spend
-                significant time answering repetitive inquiries and reconciling information across separate systems.
+              <div class="sp-copy--desktop">
+                <p>
+                  For school administrators, managing student intake, verifying who is authorized to pick up or view
+                  records for a child, tracking daily attendance, and maintaining accurate fee records across multiple
+                  tools creates avoidable manual overhead.
+                </p>
+                <p>
+                  Without a structured connection between administrative records and what parents can see, staff spend
+                  significant time answering repetitive inquiries and reconciling information across separate systems.
+                </p>
+              </div>
+              <p class="sp-copy--mobile">
+                Managing intake, pickup approvals, daily attendance, and fee records across separate tools creates manual
+                overhead and repetitive parent inquiries.
               </p>
               <div class="sp-perspective-tags">
                 <span>Student intake</span>
@@ -955,11 +977,18 @@
             <span class="sp-cta-pill">Continue Exploring</span>
             <h2 class="sp-cta-title">Explore more work</h2>
             <p class="sp-cta-text">
-              Return to the main portfolio to view other product design case studies and built projects, or get in touch to discuss a product opportunity.
+              <span class="sp-cta-text--desktop">Return to the main portfolio to view other product design case studies and built projects, or get in touch to discuss a product opportunity.</span>
+              <span class="sp-cta-text--mobile">Return to the portfolio for more product design case studies and built projects, or get in touch.</span>
             </p>
           </div>
           <div class="sp-cta-actions">
-            <a href="../../index.html#work" class="btn sp-cta-btn-ghost">&larr; Back to Selected Work</a>
+            <a href="../../index.html#work" class="btn sp-cta-btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Back to Selected Work
+            </a>
             <a href="../../contact.html" class="btn sp-cta-btn-primary">
               Get in Touch
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

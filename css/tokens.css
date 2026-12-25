@@ -27,7 +27,7 @@
   /* Typography Colors */
   --text-primary: #121619;          /* Deep Mineral Charcoal for high contrast readability */
   --text-secondary: #5A646E;        /* Muted Slate Grey for roles, dates, metadata */
-  --text-tertiary: #87929D;         /* Subtle captions and secondary details */
+  --text-tertiary: #646E78;         /* Subtle captions and secondary details (WCAG AA >= 4.5:1) */
 
   /* Borders & Hairline Dividers */
   --border-light: #E8E5F5;          /* Soft lavender border for cards */

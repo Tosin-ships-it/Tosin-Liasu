@@ -12,13 +12,14 @@
 </head>
 
 <body class="sl-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Site Header & Navigation -->
   <header class="site-header">
     <div class="container">
       <a href="../../index.html" class="brand-logo">Tosin Liasu</a>
 
-      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -28,7 +29,7 @@
       </button>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-nav">
           <li><a href="../../index.html#work" class="nav-link active">Work</a></li>
           <li><a href="../../index.html#about" class="nav-link">About</a></li>
           <li><a href="../../index.html#building" class="nav-link">Ship Log</a></li>
@@ -38,7 +39,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- 01. HERO -->
     <section class="sl-hero" id="hero">
       <div class="container">
@@ -75,7 +76,8 @@
               </a>
               <a href="https://github.com/Tosin-ships-it/Spendlog" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary">
-                View GitHub Repository
+                <span class="sl-btn-label--desktop">View GitHub Repository</span>
+                <span class="sl-btn-label--mobile">View GitHub</span>
               </a>
             </div>
           </div>
@@ -507,10 +509,18 @@
             Inspect the source code on GitHub or return to Selected Work to view other case studies.
           </p>
           <div class="sl-cta-actions">
-            <a href="../../index.html#work" class="btn sl-btn-outline">&larr; Back to Selected Work</a>
+            <a href="../../index.html#work" class="btn sl-btn-outline">
+              <span class="sl-btn-label--desktop" aria-hidden="true">&larr;</span>
+              <svg class="sl-btn-icon--mobile" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Back to Selected Work
+            </a>
             <a href="https://github.com/Tosin-ships-it/Spendlog" target="_blank" rel="noopener noreferrer"
               class="btn btn-primary">
-              View GitHub Repository
+              <span class="sl-btn-label--desktop">View GitHub Repository</span>
+              <span class="sl-btn-label--mobile">View GitHub</span>
             </a>
           </div>
         </div>

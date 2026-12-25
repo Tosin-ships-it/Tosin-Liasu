@@ -8,22 +8,23 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Site Header & Navigation -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="brand-logo">Tosin Liasu</a>
       
-      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
 
-      <nav>
-        <ul class="nav-links">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
           <li><a href="index.html#work" class="nav-link">Work</a></li>
           <li><a href="index.html#about" class="nav-link">About</a></li>
           <li><a href="index.html#building" class="nav-link">Ship Log</a></li>
@@ -33,7 +34,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- About Hero Section (Subtle lavender-tinted off-white) -->
     <section class="section section-hero" style="padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
       <div class="container">
@@ -119,7 +120,8 @@
       <div class="container text-center" style="max-width: 680px;">
         <h2 class="section-title" style="margin-bottom: var(--space-sm);">Have a product in mind?</h2>
         <p class="text-muted" style="margin-bottom: var(--space-lg); line-height: 1.65;">
-          Whether you’re shaping a new idea, improving an existing experience, or looking for a designer who can work closely with product and development teams, I’d be happy to hear about it.
+          <span class="copy-desktop">Whether you’re shaping a new idea, improving an existing experience, or looking for a designer who can work closely with product and development teams, I’d be happy to hear about it.</span>
+          <span class="copy-mobile">Shaping a new idea, improving a product, or need a design partner? I’d be happy to hear about it.</span>
         </p>
         <a href="contact.html" class="btn btn-primary">Get in touch &rarr;</a>
       </div>

@@ -18,6 +18,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  min-height: 24px;
+  padding: 0.2rem 0;
   font-size: var(--font-size-sm);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
@@ -378,6 +380,78 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-sm);
+}
+
+.slg-arrow--mobile {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .slg-cta-banner {
+    padding: 1.5rem 1.15rem;
+    gap: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .slg-cta-pill {
+    padding: 0.12rem 0.42rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .slg-cta-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .slg-cta-text {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin-bottom: var(--space-md);
+  }
+
+  .slg-arrow--desktop {
+    display: none;
+  }
+
+  .slg-arrow--mobile {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  svg.slg-arrow--mobile {
+    width: 14px;
+    height: 14px;
+  }
+
+  .slg-cta-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .slg-cta-actions .btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 0.35rem;
+    padding: 0.55rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: var(--fw-medium);
+    line-height: 1.25;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .slg-cta-actions .slg-cta-btn-ghost {
+    flex: 1 1 auto;
+  }
+
+  .slg-cta-actions .slg-cta-btn-primary {
+    flex: 0 0 auto;
+    padding: 0.55rem 1.05rem;
+  }
 }
 
 .slg-cta-btn-ghost {

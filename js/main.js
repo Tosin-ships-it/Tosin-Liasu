@@ -22,6 +22,16 @@ function initCopyButtons() {
   const buttons = document.querySelectorAll('.contact-copy-btn[data-copy]');
   if (!buttons.length) return;
 
+  let srStatus = document.getElementById('copy-sr-status');
+  if (!srStatus) {
+    srStatus = document.createElement('div');
+    srStatus.id = 'copy-sr-status';
+    srStatus.className = 'sr-only';
+    srStatus.setAttribute('aria-live', 'polite');
+    srStatus.setAttribute('aria-atomic', 'true');
+    document.body.appendChild(srStatus);
+  }
+
   buttons.forEach((btn) => {
     let resetTimer = null;
     btn.addEventListener('click', async () => {
@@ -40,6 +50,11 @@ function initCopyButtons() {
         tmp.remove();
       }
       btn.classList.add('is-copied');
+      const label = btn.getAttribute('aria-label') || 'Value';
+      srStatus.textContent = '';
+      requestAnimationFrame(() => {
+        srStatus.textContent = `${label.replace(/^Copy\s+/i, '')} copied to clipboard.`;
+      });
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
         btn.classList.remove('is-copied');
@@ -130,6 +145,15 @@ function initMobileNav() {
     if (!menuBtn.contains(event.target) && !navLinks.contains(event.target)) {
       navLinks.classList.remove('is-open');
       menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close mobile menu on Escape and return focus to trigger
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+      navLinks.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.focus();
     }
   });
 
@@ -226,20 +250,23 @@ function initContactForms() {
   const setFieldError = (input, message) => {
     const group = input.closest('.form-group');
     if (!group) return;
+    const errorId = `${input.id || input.name || 'field'}-error`;
     let errorEl = group.querySelector('.form-error-msg');
     if (message) {
       input.classList.add('is-invalid');
       input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', errorId);
       if (!errorEl) {
         errorEl = document.createElement('span');
+        errorEl.id = errorId;
         errorEl.className = 'form-error-msg';
-        errorEl.setAttribute('role', 'alert');
         group.appendChild(errorEl);
       }
       errorEl.textContent = message;
     } else {
       input.classList.remove('is-invalid');
       input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
       if (errorEl) errorEl.remove();
     }
   };
