@@ -164,12 +164,17 @@ function createShapeGeometry(shape, variantSize = 1) {
   }
 }
 
-export const PRISM_LENGTHS = [
-  { id: 'small', label: 'S', length: 1, title: 'Small (1×1)' },
-  { id: 'medium', label: 'M', length: 2, title: 'Medium (2×2)' },
-  { id: 'large', label: 'L', length: 3, title: 'Large (3×3)' },
-  { id: 'xl', label: 'XL', length: 4, title: 'Extra Large (4×4)' },
-];
+const PRISM_LABELS = ['S', 'M', 'L', 'XL'];
+
+export const PRISM_LENGTHS = Array.from({ length: PLATFORM_SIZE }, (_, idx) => {
+  const length = idx + 1;
+  return {
+    id: PRISM_LABELS[idx]?.toLowerCase() || `size-${length}`,
+    label: PRISM_LABELS[idx] || `${length}×${length}`,
+    length,
+    title: `${length}×${length}`,
+  };
+});
 
 export const PYRAMID_SIZES = [
   { id: 'small', label: 'S', size: 1, title: 'Small (1×1)' },

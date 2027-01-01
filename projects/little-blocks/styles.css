@@ -998,6 +998,31 @@ body {
   box-shadow: 0 1px 3px rgba(79, 70, 229, 0.12);
 }
 
+.lb-stepper-btn {
+  font-size: 0.85rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+}
+
+.lb-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lb-stepper-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.1rem;
+  padding: 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  text-align: center;
+  user-select: none;
+}
+
 .lb-length-btn:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
@@ -1253,6 +1278,16 @@ body {
   .lb-drawer .lb-length-btn {
     min-height: 38px;
     padding: 0 0.65rem;
+  }
+
+  .lb-drawer .lb-stepper-btn {
+    min-width: 44px;
+    min-height: 40px;
+  }
+
+  .lb-drawer .lb-stepper-value {
+    min-width: 3.4rem;
+    font-size: 0.78rem;
   }
 
   .lb-drawer-extras {
