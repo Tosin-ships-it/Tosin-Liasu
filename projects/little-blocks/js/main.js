@@ -542,37 +542,61 @@ function initLittleBlocks() {
     }
   }
 
-  // Triangular Prism length selector (Small = 1, Medium = 2, Large = 3)
-  const prismLengthButtons = new Map();
+  // Triangular Prism size stepper (1×1 up to platform size 10×10)
+  const minPrismLength = PRISM_LENGTHS[0].length;
+  const maxPrismLength = PRISM_LENGTHS[PRISM_LENGTHS.length - 1].length;
+  let prismDecBtn = null;
+  let prismIncBtn = null;
+  let prismValueEl = null;
+
   function selectPrismLength(length, switchToBlock = true) {
     if (!blocks.setPrismLength(length)) return;
     clearStagedPlacement();
-    prismLengthButtons.forEach((btn, len) => {
-      const selected = len === length;
-      btn.classList.toggle('is-selected', selected);
-      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-    });
-    if (switchToBlock && activeTool !== 'block') {
-      setActiveTool('block');
-    } else if (activeTool === 'block' && hasPointer) {
-      blocks.updateGhost(pointerNdc, camera, true);
+    if (prismValueEl) {
+      prismValueEl.textContent = `${length}×${length}`;
+    }
+    if (prismDecBtn) {
+      prismDecBtn.disabled = length <= minPrismLength;
+    }
+    if (prismIncBtn) {
+      prismIncBtn.disabled = length >= maxPrismLength;
+    }
+    if (switchToBlock) {
+      announce(`Prism size ${length} by ${length}.`);
+      if (activeTool !== 'block') {
+        setActiveTool('block');
+      } else if (activeTool === 'block' && hasPointer) {
+        blocks.updateGhost(pointerNdc, camera, true);
+      }
     }
   }
 
   if (prismLengthsEl) {
-    PRISM_LENGTHS.forEach((opt) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lb-length-btn';
-      btn.dataset.length = String(opt.length);
-      btn.textContent = opt.label;
-      btn.title = opt.title;
-      btn.setAttribute('aria-label', opt.title);
-      btn.setAttribute('aria-pressed', 'false');
-      btn.addEventListener('click', () => selectPrismLength(opt.length, true));
-      prismLengthsEl.appendChild(btn);
-      prismLengthButtons.set(opt.length, btn);
+    prismDecBtn = document.createElement('button');
+    prismDecBtn.type = 'button';
+    prismDecBtn.className = 'lb-length-btn lb-stepper-btn';
+    prismDecBtn.textContent = '−';
+    prismDecBtn.title = 'Decrease prism size';
+    prismDecBtn.setAttribute('aria-label', 'Decrease prism size');
+    prismDecBtn.addEventListener('click', () => {
+      selectPrismLength(Math.max(minPrismLength, blocks.getPrismLength() - 1), true);
     });
+
+    prismValueEl = document.createElement('span');
+    prismValueEl.className = 'lb-stepper-value';
+    prismValueEl.textContent = `${minPrismLength}×${minPrismLength}`;
+
+    prismIncBtn = document.createElement('button');
+    prismIncBtn.type = 'button';
+    prismIncBtn.className = 'lb-length-btn lb-stepper-btn';
+    prismIncBtn.textContent = '+';
+    prismIncBtn.title = 'Increase prism size';
+    prismIncBtn.setAttribute('aria-label', 'Increase prism size');
+    prismIncBtn.addEventListener('click', () => {
+      selectPrismLength(Math.min(maxPrismLength, blocks.getPrismLength() + 1), true);
+    });
+
+    prismLengthsEl.append(prismDecBtn, prismValueEl, prismIncBtn);
   }
 
   // Pyramid base size selector (Small = 1x1, Medium = 2x2, Large = 3x3, XL = 4x4)
